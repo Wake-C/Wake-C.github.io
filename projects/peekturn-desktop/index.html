@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peekturn Desktop — Open-Source macOS Screen OCR Dictionary</title>
-  <meta name="description" content="Local-first macOS Apple Silicon screen OCR dictionary. Hover any English word, press Option+S, and get instant contextual explanations without leaving flow.">
+  <title>Peekturn Desktop — macOS Screen OCR Dictionary</title>
+  <meta name="description" content="Local-first macOS Apple Silicon screen OCR dictionary. Point at any English word and press Option+S for a contextual explanation without uploading screenshots.">
   
   <link rel="canonical" href="https://wake-c.github.io/projects/peekturn-desktop/">
   <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/peekturn-desktop/">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Wake">
-  <meta property="og:title" content="Peekturn Desktop — Open-Source macOS Screen OCR Dictionary">
-  <meta property="og:description" content="Local-first macOS Apple Silicon screen OCR dictionary. Hover any English word, press Option+S, and get instant contextual explanations without leaving flow.">
+  <meta property="og:title" content="Peekturn Desktop — macOS Screen OCR Dictionary">
+  <meta property="og:description" content="Local-first macOS Apple Silicon screen OCR dictionary. Point at any English word and press Option+S for a contextual explanation without uploading screenshots.">
   <meta property="og:url" content="https://wake-c.github.io/projects/peekturn-desktop/">
-  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/peekturn-desktop-light.webp">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/en-desktop-light.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Peekturn Desktop — Open-Source macOS Screen OCR Dictionary">
-  <meta name="twitter:description" content="Local-first macOS Apple Silicon screen OCR dictionary. Hover any English word, press Option+S, and get instant contextual explanations without leaving flow.">
-  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/peekturn-desktop-light.webp">
+  <meta name="twitter:title" content="Peekturn Desktop — macOS Screen OCR Dictionary">
+  <meta name="twitter:description" content="Local-first macOS Apple Silicon screen OCR dictionary. Point at any English word and press Option+S for a contextual explanation without uploading screenshots.">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/en-desktop-light.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,6 @@
     {
       "@type": "SoftwareApplication",
       "name": "Peekturn Desktop",
-      "alternateName": "憩页桌面版",
       "operatingSystem": "macOS 15+ (Apple Silicon)",
       "applicationCategory": "UtilitiesApplication",
       "softwareVersion": "0.2.0",
@@ -62,10 +61,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How is this different from macOS Look Up or PopClip?",
+          "name": "How is this different from macOS Look Up?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Built-in Look Up and PopClip require selectable text, so they miss video subtitles, images, and non-standard views. Peekturn Desktop uses local Apple Vision OCR to read visible pixels and explains the word inside its surrounding sentence."
+            "text": "Built-in Look Up depends on selectable text, so it skips video subtitles, images, and canvas views. Peekturn Desktop runs local Apple Vision OCR on visible pixels and sends the surrounding sentence as context."
           }
         },
         {
@@ -73,7 +72,7 @@
           "name": "Does it work on scanned PDFs, images, or video subtitles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—anywhere text is clearly visible and not DRM-protected. ScreenCaptureKit captures a bounded patch around your cursor and locates the exact word occurrence by OCR bounding box."
+            "text": "Yes, anywhere text is visible and not DRM-protected. ScreenCaptureKit reads a bounded patch around your cursor and locates the word by OCR bounding box."
           }
         },
         {
@@ -81,7 +80,7 @@
           "name": "Are screenshots ever uploaded?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Never. A 920×440 pt patch around the pointer is captured strictly in RAM on your Mac and discarded immediately. Only the normalized word and bounded text context leave to your configured BYOK endpoint."
+            "text": "No. A 920x440 pt patch around the pointer stays strictly in RAM and is discarded right after OCR. Only the normalized word and nearby text go to your configured BYOK endpoint."
           }
         }
       ]
@@ -95,8 +94,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/#tools-overview">Projects</a>
-        
+        <a class="nav-link" href="/#projects">Projects</a>
         <a class="nav-icon-link" href="https://github.com/Wake-C/inlineExplain" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
           <span class="nav-hide-sm">GitHub</span>
@@ -111,7 +109,7 @@
 
   <main class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Back to home</a>
+      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Home</a>
       <span>/</span>
       <span>Peekturn Desktop</span>
     </nav>
@@ -121,7 +119,7 @@
         <img class="app-icon-lg" src="/assets/icons/peekturn-desktop.png" width="68" height="68" alt="Peekturn Desktop icon">
         <div>
           <h1 class="product-title">Peekturn Desktop</h1>
-          <p class="product-tagline">Point at any English word, press Option+S, and read its contextual meaning right beside the source—no selection or clipboard needed.</p>
+          <p class="product-tagline">Point at any English word on macOS and press Option+S. Local Apple Vision OCR reads the word and nearby lines into a compact popover.</p>
           <div class="product-chips">
             <span class="chip chip-accent">macOS 15+ · Apple Silicon</span>
             <span class="chip chip-version tabular">v0.2.0</span>
@@ -139,64 +137,64 @@
     <section class="showcase">
       <div class="media-toolbar">
         <div class="segmented" role="tablist" aria-label="Theme preview" data-theme-switch="dt-preview-box">
-          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-theme-val="light"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="44"/><path d="M128 24v24M128 208v24M24 128h24M208 128h24M54 54l17 17M185 185l17 17M54 202l17-17M185 71l17-17"/></svg> Crystal Light</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-theme-val="dark"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M210 152A84 84 0 0 1 104 46a84 84 0 1 0 106 106Z"/></svg> Focus Dark</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-theme-val="light"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="44"/><path d="M128 24v24M128 208v24M24 128h24M208 128h24M54 54l17 17M185 185l17 17M54 202l17-17M185 71l17-17"/></svg> Light</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-theme-val="dark"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M210 152A84 84 0 0 1 104 46a84 84 0 1 0 106 106Z"/></svg> Dark</button>
         </div>
       </div>
       <div class="shot-grid-asymmetric">
         <div id="dt-preview-box">
           <figure class="figure-card" data-theme-panel="light">
-            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-desktop-light.webp" data-cap="Peekturn Desktop lookup popover — Crystal Liquid Glass light theme">
-              <img src="/assets/screenshots/peekturn-desktop-light.webp" width="1380" height="960" alt="Peekturn Desktop light popover">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-desktop-light.webp" data-cap="Peekturn Desktop v0.2.0 — Light popover">
+              <img src="/assets/screenshots/en-desktop-light.webp" width="1032" height="920" alt="Peekturn Desktop light popover in English">
             </button>
-            <figcaption class="figure-caption">Single-pass dynamic sizing keeps the whole popover readable with zero internal scrolling.</figcaption>
+            <figcaption class="figure-caption">Single-pass height sizing keeps the whole card visible without internal scrolling.</figcaption>
           </figure>
           <figure class="figure-card" data-theme-panel="dark" hidden>
-            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-desktop-dark.webp" data-cap="Peekturn Desktop Focus Dark theme">
-              <img src="/assets/screenshots/peekturn-desktop-dark.webp" width="1380" height="960" loading="lazy" alt="Peekturn Desktop dark popover">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-desktop-dark.webp" data-cap="Peekturn Desktop v0.2.0 — Dark popover">
+              <img src="/assets/screenshots/en-desktop-dark.webp" width="1032" height="920" loading="lazy" alt="Peekturn Desktop dark popover in English">
             </button>
-            <figcaption class="figure-caption">Focus Dark blends into night reading without stealing focus or leaving your full-screen Space.</figcaption>
+            <figcaption class="figure-caption">Dark theme matches low-light screens without taking window focus or leaving a full-screen Space.</figcaption>
           </figure>
         </div>
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-desktop-settings.webp" data-cap="Peekturn Desktop Settings — Keychain-backed BYOK profiles">
-            <img src="/assets/screenshots/peekturn-desktop-settings.webp" width="1080" height="1518" loading="lazy" alt="Peekturn Desktop settings window">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-desktop-settings.webp" data-cap="Peekturn Desktop v0.2.0 — Settings with Keychain-backed API keys">
+            <img src="/assets/screenshots/en-desktop-settings.webp" width="1080" height="1565" loading="lazy" alt="Peekturn Desktop settings window in English">
           </button>
-          <figcaption class="figure-caption">Origin-scoped API keys stored exclusively in macOS Keychain (ADR-0005).</figcaption>
+          <figcaption class="figure-caption">Origin-scoped API keys stored in macOS Keychain (ADR-0005).</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Point & Press Option+S: Look Up Any Word, Even in Images or Videos</h2>
+        <h2 class="section-title">How It Works</h2>
       </div>
       <div class="prose-block" style="max-width:72ch;">
-        <p>Traditional lookup tools rely on Accessibility APIs that break on PDFs, terminals, canvases, and video subtitles. Peekturn Desktop (originally inlineExplain) uses local OCR geometry to identify the exact word under your pointer—even when the same word repeats on one line.</p>
+        <p>Selection-based tools miss text in images, terminals, PDFs, and video subtitles. Peekturn Desktop reads OCR geometry right under your pointer and finds the exact occurrence even when the same word appears twice on a line.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Local-First Apple Silicon Performance via ScreenCaptureKit & Vision OCR</h2>
+        <h2 class="section-title">Technical Notes</h2>
       </div>
       <table class="spec-table">
-        <tr><th>Tech Stack</th><td>Go 1.27 + <code>mygo</code> · Swift helper (<code>ScreenCaptureKit</code> + Apple <code>Vision</code> <code>.accurate</code> OCR) · Phosphor Icons (MIT)</td></tr>
-        <tr><th>Screen Pixels</th><td>On-demand <code>920×440 pt</code> patch kept strictly in RAM—never saved or uploaded.</td></tr>
-        <tr><th>Credentials</th><td>Origin-scoped Keychain storage (ADR-0005). Word audio tries Youdao first, falling back to macOS speech.</td></tr>
+        <tr><th>Stack</th><td>Go 1.27 + <code>mygo</code> · Swift helper (<code>ScreenCaptureKit</code> + Apple <code>Vision</code> <code>.accurate</code> OCR) · Phosphor Icons (MIT)</td></tr>
+        <tr><th>Screen Pixels</th><td>Captures a <code>920×440 pt</code> patch strictly in RAM; never saved or uploaded.</td></tr>
+        <tr><th>Credentials</th><td>Origin-scoped Keychain storage (ADR-0005). Pronunciation tries Youdao first, falling back to macOS speech.</td></tr>
       </table>
-      <div class="notice-box"><strong>First launch note:</strong> Self-signed DMG (not Apple-notarized). Allow under System Settings → Privacy &amp; Security → Open Anyway if prompted, then grant Screen Recording permission.</div>
+      <div class="notice-box"><strong>First launch note:</strong> Self-signed DMG (not Apple-notarized). If blocked, allow it under System Settings → Privacy &amp; Security → Open Anyway, then grant Screen Recording permission.</div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Peekturn Ecosystem</h2>
+        <h2 class="section-title">Peekturn Family</h2>
       </div>
       <div class="cluster-grid">
         <a class="cluster-card" href="/projects/peekturn/">
-          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn (Android) icon">
+          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn icon">
           <div>
-            <strong>Peekturn (Android)</strong>
+            <strong>Peekturn</strong>
             <span>Android EPUB &amp; YouTube reader</span>
           </div>
         </a>
@@ -204,7 +202,7 @@
           <img src="/assets/icons/peekturn-extension.png" width="40" height="40" alt="Peekturn for YouTube icon">
           <div>
             <strong>Peekturn for YouTube</strong>
-            <span>YouTube subtitle dictionary (BYOK)</span>
+            <span>YouTube subtitle dictionary</span>
           </div>
         </a>
         <a class="cluster-card is-current" href="/projects/peekturn-desktop/">
@@ -216,9 +214,10 @@
         </a>
       </div>
     </section>
+
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">More Open-Source macOS Tools</h2>
+        <h2 class="section-title">macOS Apps</h2>
       </div>
       <div class="cluster-grid">
         <a class="cluster-card is-current" href="/projects/peekturn-desktop/">
@@ -244,22 +243,23 @@
         </a>
       </div>
     </section>
+
     <section class="section" id="faq">
       <div class="section-head">
-        <h2 class="section-title">Frequently Asked Questions</h2>
+        <h2 class="section-title">FAQ</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>How is this different from macOS Look Up or PopClip?</summary>
-          <div class="faq-answer">Built-in Look Up and PopClip require selectable text, so they miss video subtitles, images, and non-standard views. Peekturn Desktop uses local Apple Vision OCR to read visible pixels and explains the word inside its surrounding sentence.</div>
+          <summary>How is this different from macOS Look Up?</summary>
+          <div class="faq-answer">Built-in Look Up depends on selectable text, so it skips video subtitles, images, and canvas views. Peekturn Desktop runs local Apple Vision OCR on visible pixels and sends the surrounding sentence as context.</div>
         </details>
         <details class="faq-item">
           <summary>Does it work on scanned PDFs, images, or video subtitles?</summary>
-          <div class="faq-answer">Yes—anywhere text is clearly visible and not DRM-protected. ScreenCaptureKit captures a bounded patch around your cursor and locates the exact word occurrence by OCR bounding box.</div>
+          <div class="faq-answer">Yes, anywhere text is visible and not DRM-protected. ScreenCaptureKit reads a bounded patch around your cursor and locates the word by OCR bounding box.</div>
         </details>
         <details class="faq-item">
           <summary>Are screenshots ever uploaded?</summary>
-          <div class="faq-answer">Never. A 920×440 pt patch around the pointer is captured strictly in RAM on your Mac and discarded immediately. Only the normalized word and bounded text context leave to your configured BYOK endpoint.</div>
+          <div class="faq-answer">No. A 920x440 pt patch around the pointer stays strictly in RAM and is discarded right after OCR. Only the normalized word and nearby text go to your configured BYOK endpoint.</div>
         </details>
       </div>
     </section>

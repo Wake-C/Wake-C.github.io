@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Side AI — Open-Source ChatGPT &amp; Gemini Sidebar (No API Key)</title>
-  <meta name="description" content="Open-source Chromium MV3 sidebar using your own ChatGPT and Gemini web sessions—zero API keys, no third-party backend, plus draggable chat width resizing.">
+  <title>Side AI — ChatGPT &amp; Gemini Side Panel Extension</title>
+  <meta name="description" content="Chromium MV3 side panel that uses your own ChatGPT and Gemini web sessions with no API keys or relay backend, plus a width slider for full tabs.">
   
   <link rel="canonical" href="https://wake-c.github.io/projects/side-ai/">
   <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/side-ai/">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Wake">
-  <meta property="og:title" content="Side AI — Open-Source ChatGPT &amp; Gemini Sidebar (No API Key)">
-  <meta property="og:description" content="Open-source Chromium MV3 sidebar using your own ChatGPT and Gemini web sessions—zero API keys, no third-party backend, plus draggable chat width resizing.">
+  <meta property="og:title" content="Side AI — ChatGPT &amp; Gemini Side Panel Extension">
+  <meta property="og:description" content="Chromium MV3 side panel that uses your own ChatGPT and Gemini web sessions with no API keys or relay backend, plus a width slider for full tabs.">
   <meta property="og:url" content="https://wake-c.github.io/projects/side-ai/">
-  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/side-ai-panel.webp">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/en-side-ai-panel.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Side AI — Open-Source ChatGPT &amp; Gemini Sidebar (No API Key)">
-  <meta name="twitter:description" content="Open-source Chromium MV3 sidebar using your own ChatGPT and Gemini web sessions—zero API keys, no third-party backend, plus draggable chat width resizing.">
-  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/side-ai-panel.webp">
+  <meta name="twitter:title" content="Side AI — ChatGPT &amp; Gemini Side Panel Extension">
+  <meta name="twitter:description" content="Chromium MV3 side panel that uses your own ChatGPT and Gemini web sessions with no API keys or relay backend, plus a width slider for full tabs.">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/en-side-ai-panel.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,23 +64,23 @@
           "name": "How does Side AI compare to Sider, Monica, or Merlin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Commercial sidebars require separate accounts, paid quotas, and proxy servers. Side AI is MIT open source with zero backend—it simply embeds your existing ChatGPT and Gemini web sessions side by side."
+            "text": "Commercial sidebars add separate accounts, paid quotas, and relay servers. Side AI is MIT-licensed with no backend; it loads your own ChatGPT and Gemini web sessions inside the side panel."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my browsing data sent to any third-party backend?",
+          "name": "Does browsing data pass through a third-party server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Everything runs locally in your browser. Page Markdown and screenshots are attached to the composer before you press Send, going straight to your own logged-in session."
+            "text": "No. Extraction runs locally in the browser. Page Markdown and screenshots attach to the composer before you press Send, going straight to your logged-in session."
           }
         },
         {
           "@type": "Question",
-          "name": "How does the ChatGPT and Gemini chat width control work?",
+          "name": "How does the width control work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On full chatgpt.com and gemini.google.com tabs, a quiet 30px capsule docks in the top-right margin. Expand it for Native, Wide (80%), Full (100%), or a smooth 50%–100% slider synced across tabs."
+            "text": "On full chatgpt.com and gemini.google.com tabs, a 30px capsule sits in the top-right corner. Expand it to pick Native, Wide (80%), Full (100%), or a 50%-100% slider synced across tabs."
           }
         }
       ]
@@ -94,8 +94,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/#tools-overview">Projects</a>
-        
+        <a class="nav-link" href="/#projects">Projects</a>
         <a class="nav-icon-link" href="https://github.com/Wake-C/side-ai" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
           <span class="nav-hide-sm">GitHub</span>
@@ -110,7 +109,7 @@
 
   <main class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Back to home</a>
+      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Home</a>
       <span>/</span>
       <span>Side AI</span>
     </nav>
@@ -120,12 +119,12 @@
         <img class="app-icon-lg" src="/assets/icons/side-ai.png" width="68" height="68" alt="Side AI icon">
         <div>
           <h1 class="product-title">Side AI</h1>
-          <p class="product-tagline">Gemini and ChatGPT in one Chromium side panel using your own web sessions—zero API keys, zero backend, plus wide-page width control.</p>
+          <p class="product-tagline">Gemini and ChatGPT in one Chromium side panel using your own web sessions, with page capture and a width slider for full tabs.</p>
           <div class="product-chips">
             <span class="chip chip-indigo">Chrome · Brave · Edge · Arc</span>
             <span class="chip chip-version tabular">v1.3.0</span>
             <span class="chip">MIT</span>
-            <span class="chip">Zero API keys · Zero backend</span>
+            <span class="chip">No API key · No backend</span>
           </div>
           <div class="product-actions">
             <a class="btn btn-primary" href="https://github.com/Wake-C/side-ai/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> Download ZIP (v1.3.0)</a>
@@ -138,16 +137,16 @@
     <section class="showcase">
       <div class="shot-grid-2">
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/side-ai-panel.webp" data-cap="Side AI side panel beside a webpage with the 42px bottom dock">
-            <img src="/assets/screenshots/side-ai-panel.webp" width="1500" height="878" alt="Side AI side panel preview">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-side-ai-panel.webp" data-cap="Side AI v1.3.0 — side panel beside an English webpage">
+            <img src="/assets/screenshots/en-side-ai-panel.webp" width="1440" height="843" alt="Side AI side panel showing attached Markdown and screenshot context">
           </button>
-          <figcaption class="figure-caption">42px bottom dock: switch Gemini / ChatGPT, attach Page Markdown, Select, Shot, or stitched Full PNG.</figcaption>
+          <figcaption class="figure-caption">42px bottom dock: switch Gemini / ChatGPT, attach Page Markdown, Select, Shot, or stitched Full PNG (sanitized preview).</figcaption>
         </figure>
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/side-ai-wide.webp" data-cap="Wide-page width control expanding ChatGPT from 768px to 1,031px (90%)">
-            <img src="/assets/screenshots/side-ai-wide.webp" width="1500" height="878" alt="Side AI wide-page width control">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-side-ai-wide.webp" data-cap="Side AI v1.3.0 — wide-page control expanding ChatGPT to 90%">
+            <img src="/assets/screenshots/en-side-ai-wide.webp" width="1440" height="843" alt="Side AI wide-page width control expanding ChatGPT column to 90%">
           </button>
-          <figcaption class="figure-caption">Wide-page control: Native, Wide (80%), Full (100%), and a smooth 50%–100% slider synced across open tabs.</figcaption>
+          <figcaption class="figure-caption">Top-right floating capsule on full tabs: Native, Wide (80%), Full (100%), or a 50%–100% slider synced across tabs.</figcaption>
         </figure>
       </div>
     </section>
@@ -155,28 +154,28 @@
     <section class="section">
       <div class="narrative-grid">
         <div class="prose-block">
-          <h2>Reuse Your Existing ChatGPT & Gemini Web Sessions (Zero API Keys)</h2>
-          <p>Press ⌘B (Ctrl+B) to toggle the side panel beside any tab. Fresh chats attach page Markdown and a PNG screenshot straight into the composer without sending automatically.</p>
+          <h2>Side Panel</h2>
+          <p>Press Cmd+B (Ctrl+B) to open the panel beside any tab. New chats attach page Markdown and a PNG screenshot into the composer before you press Send.</p>
         </div>
         <div class="prose-block">
-          <h2>Drag to Resize ChatGPT & Gemini Main Chat Width</h2>
-          <p>Full tabs constrain threads to ~708–768px. Side AI adds a Shadow-DOM width slider (zero <code>innerHTML</code>, Trusted Types compliant) so comparison tables and code blocks breathe.</p>
+          <h2>Wide-Page Width</h2>
+          <p>Full ChatGPT and Gemini tabs clamp content to ~708–768px. Side AI adds a Shadow DOM width slider (no <code>innerHTML</code>, Trusted Types safe) so tables and code fit cleanly.</p>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Side AI vs. Sider &amp; Monica</h2>
+        <h2 class="section-title">Comparison</h2>
       </div>
       <div class="compare-wrap">
         <table class="compare-table">
-          <thead><tr><th class="">Aspect</th><th class="col-self">Side AI</th><th class="">Sider / Monica</th></tr></thead>
+          <thead><tr><th>Aspect</th><th class="col-self">Side AI</th><th>Sider / Monica</th></tr></thead>
           <tbody>
-          <tr><th>Open Source</th><td class="col-self">MIT</td><td class="">Proprietary</td></tr>
-          <tr><th>API Key / Cost</th><td class="col-self">Zero API key; own session</td><td class="">Paid credits/plans</td></tr>
-          <tr><th>Backend Proxy</th><td class="col-self">None (local only)</td><td class="">Vendor servers</td></tr>
-          <tr><th>Wide-Page Control</th><td class="col-self">Built-in 50%–100% slider</td><td class="">Not included</td></tr>
+          <tr><th>License</th><td class="col-self">MIT</td><td>Proprietary</td></tr>
+          <tr><th>API Key / Cost</th><td class="col-self">No API key; own session</td><td>Paid credits/plans</td></tr>
+          <tr><th>Backend Proxy</th><td class="col-self">None (local only)</td><td>Vendor servers</td></tr>
+          <tr><th>Wide-Page Control</th><td class="col-self">Built-in 50%–100% slider</td><td>Not included</td></tr>
           </tbody>
         </table>
       </div>
@@ -184,31 +183,31 @@
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Quick Install (Zero Build Step)</h2>
+        <h2 class="section-title">Install</h2>
       </div>
       <div class="code-block">
         <pre id="sideai-clone">git clone https://github.com/Wake-C/side-ai.git</pre>
         <button type="button" class="copy-btn" data-copy-target="sideai-clone">Copy</button>
       </div>
-      <p class="card-note">Open <code>chrome://extensions</code>, enable Developer mode, and load the folder. Framing rules apply strictly to extension-scoped <code>sub_frame</code> requests.</p>
+      <p class="card-note">Open <code>chrome://extensions</code>, turn on Developer mode, and load the folder. Framing rules apply only to extension-scoped <code>sub_frame</code> requests.</p>
     </section>
 
     <section class="section" id="faq">
       <div class="section-head">
-        <h2 class="section-title">Frequently Asked Questions</h2>
+        <h2 class="section-title">FAQ</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>How does Side AI compare to Sider, Monica, or Merlin?</summary>
-          <div class="faq-answer">Commercial sidebars require separate accounts, paid quotas, and proxy servers. Side AI is MIT open source with zero backend—it simply embeds your existing ChatGPT and Gemini web sessions side by side.</div>
+          <div class="faq-answer">Commercial sidebars add separate accounts, paid quotas, and relay servers. Side AI is MIT-licensed with no backend; it loads your own ChatGPT and Gemini web sessions inside the side panel.</div>
         </details>
         <details class="faq-item">
-          <summary>Is my browsing data sent to any third-party backend?</summary>
-          <div class="faq-answer">No. Everything runs locally in your browser. Page Markdown and screenshots are attached to the composer before you press Send, going straight to your own logged-in session.</div>
+          <summary>Does browsing data pass through a third-party server?</summary>
+          <div class="faq-answer">No. Extraction runs locally in the browser. Page Markdown and screenshots attach to the composer before you press Send, going straight to your logged-in session.</div>
         </details>
         <details class="faq-item">
-          <summary>How does the ChatGPT and Gemini chat width control work?</summary>
-          <div class="faq-answer">On full chatgpt.com and gemini.google.com tabs, a quiet 30px capsule docks in the top-right margin. Expand it for Native, Wide (80%), Full (100%), or a smooth 50%–100% slider synced across tabs.</div>
+          <summary>How does the width control work?</summary>
+          <div class="faq-answer">On full chatgpt.com and gemini.google.com tabs, a 30px capsule sits in the top-right corner. Expand it to pick Native, Wide (80%), Full (100%), or a 50%-100% slider synced across tabs.</div>
         </details>
       </div>
     </section>

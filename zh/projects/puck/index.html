@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Puck — 开源 macOS 应用快速切换工具（按住空格 + 单键秒切）</title>
-  <meta name="description" content="超轻量开源 macOS 应用快切工具（rcmd 开源平替）。按住空格键再按一个字母或数字，直接切到目标应用，告别 Cmd+Tab 连按。">
+  <title>Puck — macOS 按住空格切换应用</title>
+  <meta name="description" content="轻量的 macOS 应用切换工具。按住空格键再按一个绑定键直接切换应用，带默认 200 ms 按住延迟与打字保护。">
   
   <link rel="canonical" href="https://wake-c.github.io/zh/projects/puck/">
   <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/puck/">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Wake">
-  <meta property="og:title" content="Puck — 开源 macOS 应用快速切换工具（按住空格 + 单键秒切）">
-  <meta property="og:description" content="超轻量开源 macOS 应用快切工具（rcmd 开源平替）。按住空格键再按一个字母或数字，直接切到目标应用，告别 Cmd+Tab 连按。">
+  <meta property="og:title" content="Puck — macOS 按住空格切换应用">
+  <meta property="og:description" content="轻量的 macOS 应用切换工具。按住空格键再按一个绑定键直接切换应用，带默认 200 ms 按住延迟与打字保护。">
   <meta property="og:url" content="https://wake-c.github.io/zh/projects/puck/">
-  <meta property="og:image" content="https://wake-c.github.io/assets/og-cover.png">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/zh-puck-ui.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Puck — 开源 macOS 应用快速切换工具（按住空格 + 单键秒切）">
-  <meta name="twitter:description" content="超轻量开源 macOS 应用快切工具（rcmd 开源平替）。按住空格键再按一个字母或数字，直接切到目标应用，告别 Cmd+Tab 连按。">
-  <meta name="twitter:image" content="https://wake-c.github.io/assets/og-cover.png">
+  <meta name="twitter:title" content="Puck — macOS 按住空格切换应用">
+  <meta name="twitter:description" content="轻量的 macOS 应用切换工具。按住空格键再按一个绑定键直接切换应用，带默认 200 ms 按住延迟与打字保护。">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/zh-puck-ui.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,26 +61,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "按住空格键会不会影响正常快速打字？",
+          "name": "按住空格键会影响正常打字吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "默认同时启用 200ms Hold delay 与 200ms Typing protection。正常短敲空格直接输入空格；刚打完字时快速按下空格也会优先按普通输入处理，两项时间都可在 Keyboard feel 中自由微调。"
+            "text": "默认启用 200 ms 按住延迟和 200 ms 打字保护。短按直接输入空格，刚打完字时按下空格也会优先按普通输入处理，两项时间都可在设置里调整。"
           }
         },
         {
           "@type": "Question",
-          "name": "Puck 是 rcmd 的开源平替吗？",
+          "name": "Puck 和 rcmd 有什么相似之处？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "是的。思路相近——都用固定按键直达应用替代动态排序的 Cmd+Tab，但 Puck 以 MIT 协议开源，改用大拇指最顺手的空格键作为触发键，并保持极简功能面。"
+            "text": "两者都用固定按键直达应用替代会变化顺序的 Cmd+Tab。Puck 以 MIT 协议开源，使用空格键作为触发键。"
           }
         },
         {
           "@type": "Question",
-          "name": "和 Raycast 相比为什么选择 Puck？",
+          "name": "和 Raycast 相比有什么区别？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Raycast 适合命令面板、剪贴板和扩展生态；Puck 只专注一件事：按住空格再点一个键，在 5–10 个高频应用间用肌肉记忆秒切，不需要先唤出搜索框。"
+            "text": "Raycast 适合命令搜索、剪贴板和扩展；Puck 只做一件事：按住空格再点一个键，直接在常用应用间切换。"
           }
         }
       ]
@@ -94,8 +94,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/zh/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/zh/#tools-overview">作品</a>
-        
+        <a class="nav-link" href="/zh/#projects">作品</a>
         <a class="nav-icon-link" href="https://github.com/Wake-C/Puck" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
           <span class="nav-hide-sm">GitHub</span>
@@ -110,7 +109,7 @@
 
   <main class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 返回首页</a>
+      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 首页</a>
       <span>/</span>
       <span>Puck</span>
     </nav>
@@ -120,7 +119,7 @@
         <img class="app-icon-lg" src="/assets/icons/puck.png" width="68" height="68" alt="Puck icon">
         <div>
           <h1 class="product-title">Puck</h1>
-          <p class="product-tagline">按住空格键 + 一个自定义键，替代 Cmd+Tab 连按，凭肌肉记忆在应用间直达切换。</p>
+          <p class="product-tagline">按住空格键再按一个绑定键直接切换 macOS 应用，默认 200 ms 按住延迟与打字保护。</p>
           <div class="product-chips">
             <span class="chip chip-mint">macOS 13+ · Apple Silicon</span>
             <span class="chip chip-version tabular">v0.1.11</span>
@@ -128,7 +127,7 @@
             <span class="chip">仅需辅助功能权限</span>
           </div>
           <div class="product-actions">
-            <a class="btn btn-primary" href="https://github.com/Wake-C/Puck/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载 macOS DMG (v0.1.11)</a>
+            <a class="btn btn-primary" href="https://github.com/Wake-C/Puck/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载 DMG (v0.1.11)</a>
             <a class="btn btn-secondary" href="https://github.com/Wake-C/Puck" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
           </div>
         </div>
@@ -136,53 +135,60 @@
     </section>
 
     <section class="showcase">
-      <div class="puck-sim" id="puck-sim">
-        <div class="puck-sim-head">
-          <strong style="font-size:1.05rem;color:#143625;text-wrap:balance;">交互演示：按住 Space 200ms 切换应用</strong>
-          <span class="puck-sim-status"><span class="puck-dot" aria-hidden="true"></span><span id="puck-status-text">正常打字模式</span></span>
+      <div class="shot-grid-2" style="align-items:start;">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/zh-puck-ui.webp" data-cap="Puck v0.1.11 中文布局示意设置窗口（实际软件界面为英文）">
+            <img src="/assets/screenshots/zh-puck-ui.webp" width="1400" height="1296" alt="Puck 中文布局示意设置窗口">
+          </button>
+          <figcaption class="figure-caption">按真实 <code>web/style.css</code> 布局渲染的中文示意预览（v0.1.11 实际软件界面为英文）。</figcaption>
+        </figure>
+        <div class="puck-sim" id="puck-sim">
+          <div class="puck-sim-head">
+            <strong style="font-size:1.05rem;color:#143625;text-wrap:balance;">在线试一下：按住 Space 200 ms</strong>
+            <span class="puck-sim-status"><span class="puck-dot" aria-hidden="true"></span><span id="puck-status-text">正常打字模式</span></span>
+          </div>
+          <div class="puck-keys-row">
+            <button type="button" class="puck-target-btn is-active" data-puck-key="B" data-puck-app="Brave"><kbd>B</kbd><span>Brave</span></button>
+            <button type="button" class="puck-target-btn" data-puck-key="G" data-puck-app="Chrome"><kbd>G</kbd><span>Chrome</span></button>
+            <button type="button" class="puck-target-btn" data-puck-key="T" data-puck-app="Terminal"><kbd>T</kbd><span>Terminal</span></button>
+            <button type="button" class="puck-target-btn" data-puck-key="N" data-puck-app="Notes"><kbd>N</kbd><span>Notes</span></button>
+          </div>
+          <button type="button" class="puck-space-btn" id="puck-space-btn">
+            <span class="puck-space-fill" id="puck-space-fill" aria-hidden="true"></span>
+            <span class="puck-space-label">按住空格键 (Hold Space · 200ms)</span>
+          </button>
+          <div class="puck-sim-log" id="puck-sim-log">按住空格（点击上方按钮或键盘空格键）200ms 后，按 B / G / T / N 体验切换。</div>
         </div>
-        <div class="puck-keys-row">
-          <button type="button" class="puck-target-btn is-active" data-puck-key="B" data-puck-app="Brave"><kbd>B</kbd><span>Brave</span></button>
-          <button type="button" class="puck-target-btn" data-puck-key="G" data-puck-app="Chrome"><kbd>G</kbd><span>Chrome</span></button>
-          <button type="button" class="puck-target-btn" data-puck-key="T" data-puck-app="Terminal"><kbd>T</kbd><span>Terminal</span></button>
-          <button type="button" class="puck-target-btn" data-puck-key="N" data-puck-app="Notes"><kbd>N</kbd><span>Notes</span></button>
-        </div>
-        <button type="button" class="puck-space-btn" id="puck-space-btn">
-          <span class="puck-space-fill" id="puck-space-fill" aria-hidden="true"></span>
-          <span class="puck-space-label">按住空格键 (Hold Space · 200ms)</span>
-        </button>
-        <div class="puck-sim-log" id="puck-sim-log">按住空格（点击上方按钮或键盘空格键）200ms 后，按 B / G / T / N 体验切换。</div>
       </div>
-      <p class="card-note">注：仓库目前未附带界面截图，上方为按真实 200ms Hold delay 规则构建的交互示意图。</p>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">按住空格 + 单键：把切应用变成大拇指肌肉记忆</h2>
+        <h2 class="section-title">技术说明</h2>
       </div>
       <div class="narrative-grid">
         <div class="prose-block">
-          <p>v0.1.11 专门优化了连续切换体验：上一个映射键还没松开就能直接按下一个，新切换发出后旧请求不会再把焦点抢回去。</p>
+          <p>v0.1.11 修正了连续切换：上一个键还没松开就能直接按下一个，新切换发出后旧请求不会把焦点抢回去。</p>
         </div>
         <div class="prose-block">
-          <p>技术栈为 Go 1.27 + <code>mygo</code> 搭配原生 Objective-C / C 事件拦截（<code>input_darwin.m</code>）。不需要屏幕录制权限，不记录输入文字，支持 Launch at login。</p>
+          <p>使用 Go + <code>mygo</code> 与原生 Objective-C / C 事件拦截（<code>input_darwin.m</code>）。不需要屏幕录制权限，不记录输入内容，支持登录时启动。</p>
         </div>
       </div>
-      <div class="notice-box"><strong>首次打开提示：</strong>发布包为 Apple Silicon 自签名 DMG（未经 Apple 公证）。首次阻止时前往「系统设置 → 隐私与安全性 → 仍要打开」。</div>
+      <div class="notice-box"><strong>首次打开提示：</strong>发布包为 Apple Silicon 自签名 DMG（未经 Apple 公证）。首次拦截时在「系统设置 → 隐私与安全性 → 仍要打开」中放行。</div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Puck 对比 Cmd+Tab、AltTab 与 rcmd</h2>
+        <h2 class="section-title">对比</h2>
       </div>
       <div class="compare-wrap">
         <table class="compare-table">
-          <thead><tr><th class="">维度</th><th class="col-self">Puck</th><th class="">Cmd+Tab / AltTab</th><th class="">rcmd</th></tr></thead>
+          <thead><tr><th>维度</th><th class="col-self">Puck</th><th>Cmd+Tab / AltTab</th><th>rcmd</th></tr></thead>
           <tbody>
-          <tr><th>开源协议</th><td class="col-self">MIT</td><td class="">自带 / GPL</td><td class="">闭源付费</td></tr>
-          <tr><th>切换方式</th><td class="col-self">按住空格 + 固定单键</td><td class="">按最近顺序轮询</td><td class="">右 Command + 首字母</td></tr>
-          <tr><th>肌肉记忆</th><td class="col-self">位置恒定，零视觉扫描</td><td class="">顺序随使用变化</td><td class="">恒定</td></tr>
-          <tr><th>所需权限</th><td class="col-self">仅辅助功能</td><td class="">系统 / 辅助功能+录屏</td><td class="">辅助功能</td></tr>
+          <tr><th>协议</th><td class="col-self">MIT</td><td>自带 / GPL</td><td>闭源付费</td></tr>
+          <tr><th>触发方式</th><td class="col-self">空格 + 固定单键</td><td>按最近顺序轮询</td><td>右 Command + 首字母</td></tr>
+          <tr><th>按键记忆</th><td class="col-self">位置固定</td><td>顺序会变化</td><td>固定</td></tr>
+          <tr><th>权限</th><td class="col-self">仅辅助功能</td><td>系统 / 辅助功能+录屏</td><td>辅助功能</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,7 +196,7 @@
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">更多开源 macOS 效率工具</h2>
+        <h2 class="section-title">macOS 应用</h2>
       </div>
       <div class="cluster-grid">
         <a class="cluster-card" href="/zh/projects/peekturn-desktop/">
@@ -204,7 +210,7 @@
           <img src="/assets/icons/puck.png" width="40" height="40" alt="Puck icon">
           <div>
             <strong>Puck</strong>
-            <span>按住空格秒切 macOS 应用</span>
+            <span>按住空格切换 macOS 应用</span>
           </div>
         </a>
         <a class="cluster-card" href="/zh/projects/mettings/">
@@ -216,33 +222,34 @@
         </a>
       </div>
     </section>
+
     <section class="section" id="faq">
       <div class="section-head">
         <h2 class="section-title">常见问题</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>按住空格键会不会影响正常快速打字？</summary>
-          <div class="faq-answer">默认同时启用 200ms Hold delay 与 200ms Typing protection。正常短敲空格直接输入空格；刚打完字时快速按下空格也会优先按普通输入处理，两项时间都可在 Keyboard feel 中自由微调。</div>
+          <summary>按住空格键会影响正常打字吗？</summary>
+          <div class="faq-answer">默认启用 200 ms 按住延迟和 200 ms 打字保护。短按直接输入空格，刚打完字时按下空格也会优先按普通输入处理，两项时间都可在设置里调整。</div>
         </details>
         <details class="faq-item">
-          <summary>Puck 是 rcmd 的开源平替吗？</summary>
-          <div class="faq-answer">是的。思路相近——都用固定按键直达应用替代动态排序的 Cmd+Tab，但 Puck 以 MIT 协议开源，改用大拇指最顺手的空格键作为触发键，并保持极简功能面。</div>
+          <summary>Puck 和 rcmd 有什么相似之处？</summary>
+          <div class="faq-answer">两者都用固定按键直达应用替代会变化顺序的 Cmd+Tab。Puck 以 MIT 协议开源，使用空格键作为触发键。</div>
         </details>
         <details class="faq-item">
-          <summary>和 Raycast 相比为什么选择 Puck？</summary>
-          <div class="faq-answer">Raycast 适合命令面板、剪贴板和扩展生态；Puck 只专注一件事：按住空格再点一个键，在 5–10 个高频应用间用肌肉记忆秒切，不需要先唤出搜索框。</div>
+          <summary>和 Raycast 相比有什么区别？</summary>
+          <div class="faq-answer">Raycast 适合命令搜索、剪贴板和扩展；Puck 只做一件事：按住空格再点一个键，直接在常用应用间切换。</div>
         </details>
       </div>
     </section>
 
     <nav class="pager" aria-label="Project navigation">
       <a class="pager-link" href="/zh/projects/side-ai/">
-        <span class="pager-dir">← 上一个作品</span>
+        <span class="pager-dir">← 上一个</span>
         <span class="pager-name">Side AI</span>
       </a>
       <a class="pager-link next" href="/zh/projects/mettings/">
-        <span class="pager-dir">下一个作品 →</span>
+        <span class="pager-dir">下一个 →</span>
         <span class="pager-name">Mettings</span>
       </a>
     </nav>
@@ -251,7 +258,7 @@
   <footer class="site-footer">
     <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
       <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
-      <a href="/zh/">返回首页</a>
+      <a href="/zh/">首页</a>
     </div>
   </footer>
   <script defer src="/assets/js/site.js"></script>

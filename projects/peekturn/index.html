@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peekturn — Open-Source Android English Reader &amp; Dictionary</title>
-  <meta name="description" content="Open-source Android app for immersive English reading. Tap words in EPUB books, web articles, or YouTube subtitles for contextual definitions and audio.">
+  <title>Peekturn — Android English EPUB, Article &amp; YouTube Reader</title>
+  <meta name="description" content="Android reader for English EPUB books, web articles, and YouTube subtitles. Tap a word for contextual meaning and pronunciation, plus optional on-device OCR lookup.">
   
   <link rel="canonical" href="https://wake-c.github.io/projects/peekturn/">
   <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/peekturn/">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Wake">
-  <meta property="og:title" content="Peekturn — Open-Source Android English Reader &amp; Dictionary">
-  <meta property="og:description" content="Open-source Android app for immersive English reading. Tap words in EPUB books, web articles, or YouTube subtitles for contextual definitions and audio.">
+  <meta property="og:title" content="Peekturn — Android English EPUB, Article &amp; YouTube Reader">
+  <meta property="og:description" content="Android reader for English EPUB books, web articles, and YouTube subtitles. Tap a word for contextual meaning and pronunciation, plus optional on-device OCR lookup.">
   <meta property="og:url" content="https://wake-c.github.io/projects/peekturn/">
-  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/peekturn-poster.jpg">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/en-peekturn-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Peekturn — Open-Source Android English Reader &amp; Dictionary">
-  <meta name="twitter:description" content="Open-source Android app for immersive English reading. Tap words in EPUB books, web articles, or YouTube subtitles for contextual definitions and audio.">
-  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/peekturn-poster.jpg">
+  <meta name="twitter:title" content="Peekturn — Android English EPUB, Article &amp; YouTube Reader">
+  <meta name="twitter:description" content="Android reader for English EPUB books, web articles, and YouTube subtitles. Tap a word for contextual meaning and pronunciation, plus optional on-device OCR lookup.">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/en-peekturn-poster.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,6 @@
     {
       "@type": "SoftwareApplication",
       "name": "Peekturn",
-      "alternateName": "憩页",
       "operatingSystem": "Android 8.0+",
       "applicationCategory": "EducationalApplication",
       "softwareVersion": "2.10.3",
@@ -62,10 +61,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is Peekturn an open-source alternative to LingQ or Readlang on Android?",
+          "name": "How does Peekturn compare to LingQ or Readlang on Android?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. If you want an open-source, local-first Android reader without recurring subscriptions, Peekturn brings EPUB reading, web article import, and YouTube subtitle lookups together with offline dictionaries and optional BYOK AI."
+            "text": "Peekturn is a local-first Apache-2.0 Android app with no subscription. It combines EPUB reading, web article import, and YouTube subtitle lookups with offline dictionaries and optional BYOK AI."
           }
         },
         {
@@ -73,15 +72,15 @@
           "name": "Do I need an API key to start reading?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Ships with Kahlil Gibran's The Prophet and offline dictionaries ready out of the box. You only add your own OpenAI-compatible API key when you want contextual AI explanations."
+            "text": "No. The app includes Kahlil Gibran's The Prophet and offline dictionaries. Add your own OpenAI-compatible API key only when you want contextual AI explanations."
           }
         },
         {
           "@type": "Question",
-          "name": "Why doesn't Peekturn show full-text bilingual translations?",
+          "name": "Why is there no full-text side-by-side translation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Side-by-side full translations turn reading into skimming your native language. Keeping the original English intact and offering instant tap-to-explain lookups builds real sustained reading fluency."
+            "text": "Full translations shift attention back to your native language. Keeping the English text intact and looking up single words or phrases on tap helps build steady reading habits."
           }
         }
       ]
@@ -95,8 +94,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/#tools-overview">Projects</a>
-        
+        <a class="nav-link" href="/#projects">Projects</a>
         <a class="nav-icon-link" href="https://github.com/Wake-C/peekturn" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
           <span class="nav-hide-sm">GitHub</span>
@@ -111,9 +109,9 @@
 
   <main class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Back to home</a>
+      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Home</a>
       <span>/</span>
-      <span>Peekturn (Android)</span>
+      <span>Peekturn</span>
     </nav>
 
     <section class="product-hero">
@@ -121,7 +119,7 @@
         <img class="app-icon-lg" src="/assets/icons/peekturn.png" width="68" height="68" alt="Peekturn icon">
         <div>
           <h1 class="product-title">Peekturn</h1>
-          <p class="product-tagline">Read EPUB books, web articles, and YouTube subtitles without breaking flow. An open-source Android English reader with contextual lookups and audio.</p>
+          <p class="product-tagline">Android reader for English EPUB books, web articles, and YouTube subtitles. Tap a word to see its meaning in context and hear pronunciation.</p>
           <div class="product-chips">
             <span class="chip chip-accent">Android 8.0+</span>
             <span class="chip chip-version tabular">v2.10.3</span>
@@ -140,80 +138,83 @@
       <div class="video-showcase">
         <div>
           <div class="video-frame">
-            <video controls playsinline preload="metadata" poster="/assets/screenshots/peekturn-poster.jpg" width="1280" height="1344">
+            <video controls playsinline preload="metadata" poster="/assets/screenshots/en-peekturn-poster.jpg" width="1280" height="1344">
               <source src="https://cdn.jsdelivr.net/gh/Wake-C/peekturn-media@91e0ecdd3cd6061f68372af72b52c8ba0aa5f5e6/v2.10.3/04-cat2-story/peekturn-cat2-promo-story.mp4" type="video/mp4">
             </video>
           </div>
-          <p class="card-note">44s promo video with audio (jsDelivr CDN). Features the Cat 2 icon, <em>The Prophet</em>, NASA Space Place, and public-domain NASA Moon Rover footage; cross-app lookup runs real on-device ML Kit OCR.</p>
+          <p class="card-note">44s v2.10.3 video demo with audio (jsDelivr CDN). Shows <em>The Prophet</em>, NASA Space Place article import, NASA Moon Rover captions, and on-device ML Kit OCR floating lookup.</p>
         </div>
         <div class="video-aside">
           <figure class="figure-card">
-            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-contact-sheet.webp" data-cap="Peekturn 2.10.3 — Cat 2 icon &amp; 12-frame promo storyboard">
-              <img src="/assets/screenshots/peekturn-contact-sheet.webp" width="1400" height="1238" alt="Peekturn 2.10.3 12-frame storyboard preview">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-peekturn-landscape.webp" data-cap="v2.10.3 landscape fullscreen player with bottom-anchored timeline">
+              <img src="/assets/screenshots/en-peekturn-landscape.webp" width="1440" height="648" loading="lazy" alt="Peekturn landscape fullscreen player with 2-line captions">
             </button>
-            <figcaption class="figure-caption">12-frame storyboard (click to zoom): Cat 2 identity, Phosphor Icons, 1:1 compact EPUB lookup, typography, article import, [Watch | Read] video modes, YouTube-style landscape timeline, Floating Lookup, and OLED dark theme.</figcaption>
+            <figcaption class="figure-caption">Landscape fullscreen player: bottom-anchored timeline keeps two caption lines lifted clear of the controls.</figcaption>
           </figure>
-          <figure class="figure-card">
-            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-landscape.webp" data-cap="v2.10.3 landscape fullscreen timeline &amp; lifted 2-line captions">
-              <img src="/assets/screenshots/peekturn-landscape.webp" width="1400" height="630" loading="lazy" alt="Peekturn landscape fullscreen timeline with Watch and Read mode toggle">
-            </button>
-            <figcaption class="figure-caption">v2.10.3 device capture: bottom-anchored timeline lifts 2-line captions cleanly above controls, with the 2-icon [Watch | Read] top bar toggle.</figcaption>
-          </figure>
+          <div class="figure-card release-summary">
+            <h3>What's in v2.10.3</h3>
+            <ul>
+              <li><strong>Unified icon:</strong> Full-bleed Cat 2 icon across Android, Chrome, and macOS.</li>
+              <li><strong>Cleaner lookup sheet:</strong> Tighter layout with core meaning, context sentence, examples, and audio.</li>
+              <li><strong>Video modes:</strong> Top-bar Watch / Read toggle with synced clickable transcripts and offline downloads.</li>
+              <li><strong>Cross-app OCR:</strong> Optional on-device ML Kit floating lookup, off by default.</li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="phone-gallery">
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-reader-seer.webp" data-cap="v2.10.2 EPUB in-page lookup sheet (seer)">
-            <img src="/assets/screenshots/peekturn-reader-seer.webp" width="820" height="1822" loading="lazy" alt="EPUB in-page lookup sheet">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-peekturn-library.webp" data-cap="v2.10.3 Library (English UI)">
+            <img src="/assets/screenshots/en-peekturn-library.webp" width="900" height="2000" loading="lazy" alt="Peekturn English library screen">
           </button>
-          <figcaption class="figure-caption">In-page lookup: core meaning, context strip, bilingual examples, relations, and audio inside a content-hugging sheet.</figcaption>
+          <figcaption class="figure-caption">Library: Crystal Glass cards, reading filters, <em>The Prophet</em>, and imported web articles.</figcaption>
         </figure>
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-video-light.webp" data-cap="v2.10.2 video transcript lookup (Light)">
-            <img src="/assets/screenshots/peekturn-video-light.webp" width="820" height="1822" loading="lazy" alt="Video transcript lookup light theme">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-peekturn-video-lookup.webp" data-cap="v2.10.3 video caption lookup (Light)">
+            <img src="/assets/screenshots/en-peekturn-video-lookup.webp" width="900" height="2000" loading="lazy" alt="Peekturn English video lookup sheet in light theme">
           </button>
-          <figcaption class="figure-caption">Video Read mode (light): tap words in the synced transcript and return right to the exact line.</figcaption>
+          <figcaption class="figure-caption">Video mode (light): Watch/Read toggle in the top bar and an English contextual lookup sheet for <em>exploration</em>.</figcaption>
         </figure>
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-video-dark.webp" data-cap="v2.10.2 video transcript lookup (Dark)">
-            <img src="/assets/screenshots/peekturn-video-dark.webp" width="820" height="1822" loading="lazy" alt="Video transcript lookup dark theme">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/en-peekturn-video-dark.webp" data-cap="v2.10.3 video caption lookup (Focus Dark)">
+            <img src="/assets/screenshots/en-peekturn-video-dark.webp" width="900" height="2000" loading="lazy" alt="Peekturn English video lookup sheet in Focus Dark theme">
           </button>
-          <figcaption class="figure-caption">Dark mode: calm night-time contrast with a fixed tab height floor that prevents sheet jitter.</figcaption>
+          <figcaption class="figure-caption">Focus Dark: lower-glare night reading with the same Explain / Dictionary layout and audio buttons.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Read EPUB Books, Web Articles & YouTube Subtitles Without Breaking Flow</h2>
+        <h2 class="section-title">Features</h2>
       </div>
       <div class="narrative-grid">
         <div class="prose-block">
-          <h3>Design Background</h3>
-          <p>Most language apps optimize for flashcards and streaks. When you actually want to finish a book or a long interview, the real friction is copying a word, switching apps, and losing your place.</p>
-          <p>Peekturn treats one selection inside its original context as the unit of learning. Books and captions stay untouched, and <em>The Prophet</em> plus offline dictionaries are ready right away.</p>
+          <h3>Reading &amp; Lookup</h3>
+          <p>Import EPUB books, pull in web articles from Substack, WordPress, or Ghost, and watch YouTube videos with synced transcripts in Watch or Read mode. Tap any word to see its meaning in the current sentence, hear pronunciation, and dismiss to resume.</p>
+          <p>Ships with Kahlil Gibran's <em>The Prophet</em> and offline dictionaries so you can start reading on Android 8.0+ without signing up or adding an API key.</p>
         </div>
         <div class="prose-block">
-          <h3>Key Capabilities & Privacy</h3>
-          <p>Built on Readium 3.1 with lock-screen narration, web article import (Substack, WordPress, Ghost), Watch/Read video modes with offline downloads, and on-device ML Kit OCR Floating Lookup.</p>
-          <p>Books, captions, progress, and stats stay local on your device with encrypted API keys. Floating Lookup is off by default and never saves screen pixels to cache.</p>
+          <h3>Local Storage &amp; OCR</h3>
+          <p>Books, captions, progress, and reading stats stay on your device. API keys are encrypted locally when you opt in to contextual AI explanations.</p>
+          <p>Cross-app Floating Lookup uses on-device ML Kit OCR. It stays off by default, and captured screen pixels are never written to cache or disk.</p>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Peekturn vs. LingQ, Readlang &amp; ReadEra</h2>
+        <h2 class="section-title">Comparison</h2>
       </div>
       <div class="compare-wrap">
         <table class="compare-table">
-          <thead><tr><th class="">Aspect</th><th class="col-self">Peekturn</th><th class="">LingQ / Readlang</th><th class="">ReadEra</th></tr></thead>
+          <thead><tr><th>Aspect</th><th class="col-self">Peekturn</th><th>LingQ / Readlang</th><th>ReadEra</th></tr></thead>
           <tbody>
-          <tr><th>Open Source</th><td class="col-self">Apache-2.0</td><td class="">Proprietary</td><td class="">Proprietary</td></tr>
-          <tr><th>Offline &amp; Data</th><td class="col-self">Local-first + offline dict</td><td class="">Cloud account-based</td><td class="">Local reader</td></tr>
-          <tr><th>Context AI</th><td class="col-self">Optional BYOK</td><td class="">Subscription tier</td><td class="">None built-in</td></tr>
-          <tr><th>Surfaces</th><td class="col-self">EPUB, Articles, YouTube, OCR</td><td class="">Web &amp; imported docs</td><td class="">Ebooks &amp; PDFs</td></tr>
+          <tr><th>License</th><td class="col-self">Apache-2.0</td><td>Proprietary</td><td>Proprietary</td></tr>
+          <tr><th>Data &amp; Offline</th><td class="col-self">Local-first + offline dict</td><td>Cloud account-based</td><td>Local reader</td></tr>
+          <tr><th>Context AI</th><td class="col-self">Optional BYOK</td><td>Subscription tier</td><td>None built-in</td></tr>
+          <tr><th>Sources</th><td class="col-self">EPUB, Articles, YouTube, OCR</td><td>Web &amp; imported docs</td><td>Ebooks &amp; PDFs</td></tr>
           </tbody>
         </table>
       </div>
@@ -221,24 +222,24 @@
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Architecture & Quick Start</h2>
+        <h2 class="section-title">Technical Notes</h2>
       </div>
       <table class="spec-table">
-        <tr><th>Tech Stack</th><td>Kotlin · Jetpack Compose · Material 3 · Readium Kotlin Toolkit 3.1 · Google ML Kit Text Recognition · <code>minSdk 26</code> / <code>targetSdk 35</code></td></tr>
-        <tr><th>Key ADRs</th><td>Readium-owned reader chrome (ADR-0001), deterministic Phosphor vectors &amp; adaptive cat icon (ADR-0002), lossless fullscreen captions (ADR-0004), and content-hugging lookup sheet (ADR-0005).</td></tr>
-        <tr><th>License</th><td>Apache-2.0（third-party GPL separation for NewPipeExtractor documented in <code>THIRD_PARTY_NOTICES.md</code>）</td></tr>
+        <tr><th>Stack</th><td>Kotlin · Jetpack Compose · Material 3 · Readium Kotlin Toolkit 3.1 · Google ML Kit Text Recognition · <code>minSdk 26</code> / <code>targetSdk 35</code></td></tr>
+        <tr><th>ADRs</th><td>Readium-owned reader chrome (ADR-0001), Phosphor vectors and Cat 2 icon (ADR-0002), fullscreen caption geometry (ADR-0004), and content-hugging lookup sheet (ADR-0005).</td></tr>
+        <tr><th>License</th><td>Apache-2.0 (third-party GPL separation for NewPipeExtractor documented in <code>THIRD_PARTY_NOTICES.md</code>)</td></tr>
       </table>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Peekturn Ecosystem</h2>
+        <h2 class="section-title">Peekturn Family</h2>
       </div>
       <div class="cluster-grid">
         <a class="cluster-card is-current" href="/projects/peekturn/">
-          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn (Android) icon">
+          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn icon">
           <div>
-            <strong>Peekturn (Android)</strong>
+            <strong>Peekturn</strong>
             <span>Android EPUB &amp; YouTube reader</span>
           </div>
         </a>
@@ -246,7 +247,7 @@
           <img src="/assets/icons/peekturn-extension.png" width="40" height="40" alt="Peekturn for YouTube icon">
           <div>
             <strong>Peekturn for YouTube</strong>
-            <span>YouTube subtitle dictionary (BYOK)</span>
+            <span>YouTube subtitle dictionary</span>
           </div>
         </a>
         <a class="cluster-card" href="/projects/peekturn-desktop/">
@@ -258,22 +259,23 @@
         </a>
       </div>
     </section>
+
     <section class="section" id="faq">
       <div class="section-head">
-        <h2 class="section-title">Frequently Asked Questions</h2>
+        <h2 class="section-title">FAQ</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Is Peekturn an open-source alternative to LingQ or Readlang on Android?</summary>
-          <div class="faq-answer">Yes. If you want an open-source, local-first Android reader without recurring subscriptions, Peekturn brings EPUB reading, web article import, and YouTube subtitle lookups together with offline dictionaries and optional BYOK AI.</div>
+          <summary>How does Peekturn compare to LingQ or Readlang on Android?</summary>
+          <div class="faq-answer">Peekturn is a local-first Apache-2.0 Android app with no subscription. It combines EPUB reading, web article import, and YouTube subtitle lookups with offline dictionaries and optional BYOK AI.</div>
         </details>
         <details class="faq-item">
           <summary>Do I need an API key to start reading?</summary>
-          <div class="faq-answer">No. Ships with Kahlil Gibran's The Prophet and offline dictionaries ready out of the box. You only add your own OpenAI-compatible API key when you want contextual AI explanations.</div>
+          <div class="faq-answer">No. The app includes Kahlil Gibran's The Prophet and offline dictionaries. Add your own OpenAI-compatible API key only when you want contextual AI explanations.</div>
         </details>
         <details class="faq-item">
-          <summary>Why doesn&#x27;t Peekturn show full-text bilingual translations?</summary>
-          <div class="faq-answer">Side-by-side full translations turn reading into skimming your native language. Keeping the original English intact and offering instant tap-to-explain lookups builds real sustained reading fluency.</div>
+          <summary>Why is there no full-text side-by-side translation?</summary>
+          <div class="faq-answer">Full translations shift attention back to your native language. Keeping the English text intact and looking up single words or phrases on tap helps build steady reading habits.</div>
         </details>
       </div>
     </section>

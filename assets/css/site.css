@@ -406,8 +406,9 @@ button {
 .collage-primary img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1380 / 960;
+  aspect-ratio: 1032 / 940;
   object-fit: cover;
+  object-position: center;
 }
 
 .collage-secondary {
@@ -420,7 +421,7 @@ button {
 .collage-secondary img {
   width: 100%;
   height: auto;
-  aspect-ratio: 820 / 1822;
+  aspect-ratio: 900 / 2000;
   object-fit: cover;
   object-position: top center;
 }
@@ -431,7 +432,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -439,13 +440,14 @@ button {
 
 .collage-icons {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
 }
 
 .collage-icons a {
   display: block;
+  flex: none;
   transition: transform 200ms var(--ease);
 }
 
@@ -456,7 +458,11 @@ button {
 .collage-icons img {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: 22%;
+  object-fit: cover;
+  border: 1px solid rgba(20, 21, 24, 0.08);
+  background: var(--surface);
+  display: block;
 }
 
 .collage-caption {
@@ -561,6 +567,15 @@ button {
 
 .suite-half .card-media {
   aspect-ratio: 16 / 10;
+  padding: 14px;
+  background: var(--wash);
+}
+
+.suite-half .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .card-body {
@@ -585,15 +600,21 @@ button {
   width: 48px;
   height: 48px;
   flex: none;
-  border-radius: 12px;
+  border-radius: 22%;
+  object-fit: cover;
+  border: 1px solid rgba(20, 21, 24, 0.08);
+  background: var(--surface);
 }
 
 .app-icon-lg {
   width: 68px;
   height: 68px;
   flex: none;
-  border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(20, 21, 24, 0.08);
+  border-radius: 22%;
+  object-fit: cover;
+  border: 1px solid rgba(20, 21, 24, 0.08);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(20, 21, 24, 0.07);
 }
 
 .card-title-group {
@@ -756,7 +777,22 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left top;
+  object-position: top center;
+}
+
+.tool-media-contain {
+  padding: 18px;
+  background: var(--wash);
+}
+
+.tool-media-contain img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(20, 21, 24, 0.07);
 }
 
 /* Mini tactile Puck keycap preview inside homepage card */
@@ -1591,7 +1627,10 @@ button {
 .cluster-card img {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 22%;
+  object-fit: cover;
+  border: 1px solid rgba(20, 21, 24, 0.08);
+  background: var(--surface);
   flex: none;
 }
 
@@ -1842,6 +1881,29 @@ dialog.lightbox::backdrop {
   .pipeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.release-summary {
+  padding: 20px 22px;
+}
+
+.release-summary h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.release-summary ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 @media (max-width: 640px) {

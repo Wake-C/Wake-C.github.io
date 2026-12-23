@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peekturn for YouTube — Language Reactor 开源平替与字幕词典 (BYOK)</title>
-  <meta name="description" content="开源 YouTube 英语学习 Chrome 插件（Language Reactor / Trancy 免费开源替代）。自动合并零碎字幕为完整句子，支持免配置词典、BYOK 语境解释与专注模式。">
+  <title>Peekturn for YouTube — YouTube 字幕合并与点词扩展 (BYOK)</title>
+  <meta name="description" content="把 YouTube 零碎自动字幕合并为完整英文句子的 Chrome 扩展，内置离线词典，支持点词查义、发音和可选的 BYOK 语境解释。">
   
   <link rel="canonical" href="https://wake-c.github.io/zh/projects/peekturn-extension/">
   <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/peekturn-extension/">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Wake">
-  <meta property="og:title" content="Peekturn for YouTube — Language Reactor 开源平替与字幕词典 (BYOK)">
-  <meta property="og:description" content="开源 YouTube 英语学习 Chrome 插件（Language Reactor / Trancy 免费开源替代）。自动合并零碎字幕为完整句子，支持免配置词典、BYOK 语境解释与专注模式。">
+  <meta property="og:title" content="Peekturn for YouTube — YouTube 字幕合并与点词扩展 (BYOK)">
+  <meta property="og:description" content="把 YouTube 零碎自动字幕合并为完整英文句子的 Chrome 扩展，内置离线词典，支持点词查义、发音和可选的 BYOK 语境解释。">
   <meta property="og:url" content="https://wake-c.github.io/zh/projects/peekturn-extension/">
-  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/peekturn-ext-light.webp">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/zh-ext-lookup.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Peekturn for YouTube — Language Reactor 开源平替与字幕词典 (BYOK)">
-  <meta name="twitter:description" content="开源 YouTube 英语学习 Chrome 插件（Language Reactor / Trancy 免费开源替代）。自动合并零碎字幕为完整句子，支持免配置词典、BYOK 语境解释与专注模式。">
-  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/peekturn-ext-light.webp">
+  <meta name="twitter:title" content="Peekturn for YouTube — YouTube 字幕合并与点词扩展 (BYOK)">
+  <meta name="twitter:description" content="把 YouTube 零碎自动字幕合并为完整英文句子的 Chrome 扩展，内置离线词典，支持点词查义、发音和可选的 BYOK 语境解释。">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/zh-ext-lookup.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,18 +61,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "如何把 YouTube 零碎自动字幕合并成完整句子？",
+          "name": "如何把 YouTube 零碎字幕合并成完整句子？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "启用合句功能后，扩展会在保留原始字幕每个词和时间戳的前提下，依据停顿、句末标点与长度上限把碎片分组为完整句子，同步用于画面字幕条和右侧逐字稿，并按 SHA-256 指纹在本机缓存 30 天。"
+            "text": "扩展保留原始字词和时间戳，根据停顿、句末标点和长度上限把碎片分组为完整句子，同步用于字幕条和右侧逐字稿，并按 SHA-256 指纹在本机缓存 30 天。"
           }
         },
         {
           "@type": "Question",
-          "name": "不填 API Key 可以作为 Language Reactor 开源平替使用吗？",
+          "name": "不填 API Key 能直接用吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以。免配置模式下英文走 Wiktionary (Free Dictionary API)，中文离线走内置约 3.2 万高频词 ECDICT 词典，同时支持美/英音朗读与专注模式。需要 AI 语境解释和智能合句时再填自己的 BYOK Key。"
+            "text": "可以。英文走 Wiktionary，中文走内置约 3.2 万词的离线 ECDICT 词典。只有需要 AI 语境解释时才需要填入自己的 API Key。"
           }
         },
         {
@@ -80,7 +80,7 @@
           "name": "支持哪些浏览器？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "支持 Chrome、Brave、Microsoft Edge、Arc 等 Chromium Manifest V3 浏览器。零构建步骤，解压即可加载。"
+            "text": "支持 Chrome、Brave、Microsoft Edge、Arc 等 Chromium Manifest V3 浏览器。无需构建，解压即可加载。"
           }
         }
       ]
@@ -94,8 +94,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/zh/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/zh/#tools-overview">作品</a>
-        
+        <a class="nav-link" href="/zh/#projects">作品</a>
         <a class="nav-icon-link" href="https://github.com/Wake-C/peekturn-extension" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
           <span class="nav-hide-sm">GitHub</span>
@@ -110,7 +109,7 @@
 
   <main class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 返回首页</a>
+      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 首页</a>
       <span>/</span>
       <span>Peekturn for YouTube</span>
     </nav>
@@ -120,12 +119,12 @@
         <img class="app-icon-lg" src="/assets/icons/peekturn-extension.png" width="68" height="68" alt="Peekturn for YouTube icon">
         <div>
           <h1 class="product-title">Peekturn for YouTube</h1>
-          <p class="product-tagline">看视频，读完整的英文句子。自动合并 YouTube 零碎字幕，支持免配置双词典、BYOK 语境解释与专注模式。</p>
+          <p class="product-tagline">把 YouTube 零碎字幕合并成完整英文句子，内置离线词典，支持点词查义、发音和可选的 BYOK 语境解释。</p>
           <div class="product-chips">
             <span class="chip chip-accent">Chrome Manifest V3</span>
             <span class="chip chip-version tabular">v0.3.3</span>
             <span class="chip">Apache-2.0</span>
-            <span class="chip">免构建 · 零配置词典</span>
+            <span class="chip">免构建 · 离线词典</span>
           </div>
           <div class="product-actions">
             <a class="btn btn-primary" href="https://github.com/Wake-C/peekturn-extension/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载扩展包 (v0.3.3)</a>
@@ -137,62 +136,59 @@
 
     <section class="showcase">
       <div class="media-toolbar">
-        <div class="segmented" role="tablist" aria-label="Theme preview" data-theme-switch="ext-preview-box">
-          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-theme-val="light"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="44"/><path d="M128 24v24M128 208v24M24 128h24M208 128h24M54 54l17 17M185 185l17 17M54 202l17-17M185 71l17-17"/></svg> 浅色专注模式</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-theme-val="dark"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M210 152A84 84 0 0 1 104 46a84 84 0 1 0 106 106Z"/></svg> 深色专注模式</button>
-        </div>
-        <a class="repo-link" href="https://github.com/Wake-C/peekturn-extension/blob/main/docs/media/watch-demo.gif" target="_blank" rel="noopener noreferrer">查看 12.5 秒真实录屏 GIF <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+        <span class="card-note" style="margin:0;">基于 v0.3.3 真实扩展 HTML/CSS/JS 渲染</span>
+        <a class="repo-link" href="https://github.com/Wake-C/peekturn-extension/blob/main/docs/media/watch-demo.gif" target="_blank" rel="noopener noreferrer">12.5 秒演示 GIF <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
       </div>
       <div class="shot-grid-asymmetric">
-        <div id="ext-preview-box">
-          <figure class="figure-card" data-theme-panel="light">
-            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-ext-light.webp" data-cap="Peekturn for YouTube 浅色卡片与右侧逐字稿">
-              <img src="/assets/screenshots/peekturn-ext-light.webp" width="1440" height="762" alt="Peekturn for YouTube 浅色点词卡片">
-            </button>
-            <figcaption class="figure-caption">点中习语中的单词（如 connect）会自动展开解释 connecting the dots，含美/英音标、语境说明、近反义词和一键重播/继续。</figcaption>
-          </figure>
-          <figure class="figure-card" data-theme-panel="dark" hidden>
-            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-ext-dark.webp" data-cap="Peekturn for YouTube 深色专注背景">
-              <img src="/assets/screenshots/peekturn-ext-dark.webp" width="1440" height="762" loading="lazy" alt="Peekturn for YouTube 深色点词卡片">
-            </button>
-            <figcaption class="figure-caption">暗色专注背景与播放器底部融合，减少周围推荐干扰，评论区仍可按需展开。</figcaption>
-          </figure>
-        </div>
         <figure class="figure-card">
-          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-ext-settings.webp" data-cap="扩展设置页：支持 OpenAI / Gemini / DeepSeek / OpenRouter / 自定义端点">
-            <img src="/assets/screenshots/peekturn-ext-settings.webp" width="1080" height="1110" loading="lazy" alt="Peekturn for YouTube 设置页">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/zh-ext-lookup.webp" data-cap="Peekturn for YouTube v0.3.3 整句英文字幕与中文语境释义弹窗">
+            <img src="/assets/screenshots/zh-ext-lookup.webp" width="1280" height="678" alt="Peekturn for YouTube 整句英文字幕与中文查词弹窗">
           </button>
-          <figcaption class="figure-caption">设置页：支持 DeepSeek / OpenAI / Gemini / OpenRouter 与自定义 OpenAI 兼容 HTTPS 端点。</figcaption>
+          <figcaption class="figure-caption">点中习语里的单词会展开解释 connecting the dots，显示音标、语境说明、近反义词以及重播/继续按钮。</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/zh-ext-popup.webp" data-cap="工具栏弹窗：已选择简体中文解释语言与免费词典状态">
+            <img src="/assets/screenshots/zh-ext-popup.webp" width="652" height="992" loading="lazy" alt="Peekturn for YouTube 工具栏中文弹窗">
+          </button>
+          <figcaption class="figure-caption">工具栏弹窗：切换解释语言，查看当前词典状态。</figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:20px;max-width:720px;">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/zh-ext-options.webp" data-cap="设置页：已配置 DeepSeek BYOK AI 与简体中文解释语言">
+            <img src="/assets/screenshots/zh-ext-options.webp" width="1080" height="1110" loading="lazy" alt="Peekturn for YouTube 中文设置页面">
+          </button>
+          <figcaption class="figure-caption">设置页：支持 DeepSeek、OpenAI、Gemini、OpenRouter 或兼容 OpenAI 协议的 HTTPS 地址。</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">自动将零碎的 YouTube 字幕合并为完整句子</h2>
+        <h2 class="section-title">功能</h2>
       </div>
       <div class="narrative-grid">
         <div class="prose-block">
-          <p>YouTube 自带字幕常把一句话切得支离破碎。Peekturn 在不改动原始字词的前提下，把连续碎片合并成可读的完整句子，同步呈现在播放器字幕条和右侧逐字稿里。</p>
+          <p>在不改动原始字词的前提下，把连续字幕碎片分组为完整句子，同步呈现在视频字幕条和右侧逐字稿里。</p>
         </div>
         <div class="prose-block">
-          <p>查词自动暂停、点击外部自动恢复播放（原本暂停的视频保持暂停）。三层隔离架构将 <code>chrome.storage.local</code> 锁在 <code>TRUSTED_CONTEXTS</code>，网页脚本无法接触你的 API Key（ADR-0004）。</p>
+          <p>点词查义时自动暂停，关闭弹窗后恢复播放。存储锁在 <code>TRUSTED_CONTEXTS</code>，YouTube 页面脚本无法读取你的 API Key（ADR-0004）。</p>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">BYOK 开源替代：对比 Language Reactor 与 Trancy</h2>
+        <h2 class="section-title">对比</h2>
       </div>
       <div class="compare-wrap">
         <table class="compare-table">
-          <thead><tr><th class="">维度</th><th class="col-self">Peekturn for YouTube</th><th class="">Language Reactor / Trancy</th></tr></thead>
+          <thead><tr><th>维度</th><th class="col-self">Peekturn for YouTube</th><th>Language Reactor / Trancy</th></tr></thead>
           <tbody>
-          <tr><th>开源协议</th><td class="col-self">Apache-2.0</td><td class="">闭源</td></tr>
-          <tr><th>定价模式</th><td class="col-self">免费开源 + 自备 Key (BYOK)</td><td class="">订阅制 Pro 解锁 AI</td></tr>
-          <tr><th>免 Key 离线词典</th><td class="col-self">Wiktionary + 内置 ECDICT</td><td class="">基础词典（受限于账号）</td></tr>
-          <tr><th>密钥隔离</th><td class="col-self">TRUSTED_CONTEXTS 隔离</td><td class="">托管账号</td></tr>
+          <tr><th>协议</th><td class="col-self">Apache-2.0</td><td>闭源</td></tr>
+          <tr><th>费用</th><td class="col-self">免费 + 可选 BYOK</td><td>订阅制解锁 AI</td></tr>
+          <tr><th>免 Key 词典</th><td class="col-self">Wiktionary + 内置 ECDICT</td><td>需登录账号</td></tr>
+          <tr><th>密钥隔离</th><td class="col-self">TRUSTED_CONTEXTS 隔离</td><td>云端账号托管</td></tr>
           </tbody>
         </table>
       </div>
@@ -200,14 +196,14 @@
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">Peekturn 跨平台生态</h2>
+        <h2 class="section-title">Peekturn 系列</h2>
       </div>
       <div class="cluster-grid">
         <a class="cluster-card" href="/zh/projects/peekturn/">
-          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn (Android) icon">
+          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn icon">
           <div>
-            <strong>Peekturn (Android)</strong>
-            <span>Android 英文原版阅读器与视频查词</span>
+            <strong>Peekturn</strong>
+            <span>Android 英文阅读器与视频查词</span>
           </div>
         </a>
         <a class="cluster-card is-current" href="/zh/projects/peekturn-extension/">
@@ -226,33 +222,34 @@
         </a>
       </div>
     </section>
+
     <section class="section" id="faq">
       <div class="section-head">
         <h2 class="section-title">常见问题</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>如何把 YouTube 零碎自动字幕合并成完整句子？</summary>
-          <div class="faq-answer">启用合句功能后，扩展会在保留原始字幕每个词和时间戳的前提下，依据停顿、句末标点与长度上限把碎片分组为完整句子，同步用于画面字幕条和右侧逐字稿，并按 SHA-256 指纹在本机缓存 30 天。</div>
+          <summary>如何把 YouTube 零碎字幕合并成完整句子？</summary>
+          <div class="faq-answer">扩展保留原始字词和时间戳，根据停顿、句末标点和长度上限把碎片分组为完整句子，同步用于字幕条和右侧逐字稿，并按 SHA-256 指纹在本机缓存 30 天。</div>
         </details>
         <details class="faq-item">
-          <summary>不填 API Key 可以作为 Language Reactor 开源平替使用吗？</summary>
-          <div class="faq-answer">可以。免配置模式下英文走 Wiktionary (Free Dictionary API)，中文离线走内置约 3.2 万高频词 ECDICT 词典，同时支持美/英音朗读与专注模式。需要 AI 语境解释和智能合句时再填自己的 BYOK Key。</div>
+          <summary>不填 API Key 能直接用吗？</summary>
+          <div class="faq-answer">可以。英文走 Wiktionary，中文走内置约 3.2 万词的离线 ECDICT 词典。只有需要 AI 语境解释时才需要填入自己的 API Key。</div>
         </details>
         <details class="faq-item">
           <summary>支持哪些浏览器？</summary>
-          <div class="faq-answer">支持 Chrome、Brave、Microsoft Edge、Arc 等 Chromium Manifest V3 浏览器。零构建步骤，解压即可加载。</div>
+          <div class="faq-answer">支持 Chrome、Brave、Microsoft Edge、Arc 等 Chromium Manifest V3 浏览器。无需构建，解压即可加载。</div>
         </details>
       </div>
     </section>
 
     <nav class="pager" aria-label="Project navigation">
       <a class="pager-link" href="/zh/projects/peekturn/">
-        <span class="pager-dir">← 上一个作品</span>
-        <span class="pager-name">Peekturn (Android)</span>
+        <span class="pager-dir">← 上一个</span>
+        <span class="pager-name">Peekturn</span>
       </a>
       <a class="pager-link next" href="/zh/projects/peekturn-desktop/">
-        <span class="pager-dir">下一个作品 →</span>
+        <span class="pager-dir">下一个 →</span>
         <span class="pager-name">Peekturn Desktop</span>
       </a>
     </nav>
@@ -261,7 +258,7 @@
   <footer class="site-footer">
     <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
       <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
-      <a href="/zh/">返回首页</a>
+      <a href="/zh/">首页</a>
     </div>
   </footer>
   <script defer src="/assets/js/site.js"></script>
