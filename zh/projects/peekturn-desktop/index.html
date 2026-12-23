@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peekturn Desktop — macOS 开源屏幕 OCR 取词与语境词典</title>
+  <meta name="description" content="本地优先的 macOS Apple Silicon 屏幕 OCR 取词工具（Bob 开源平替）。鼠标指向任意英文词按 Option+S，不切焦点、不传截图，即时获取语境解释。">
+  
+  <link rel="canonical" href="https://wake-c.github.io/zh/projects/peekturn-desktop/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/peekturn-desktop/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/peekturn-desktop/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/peekturn-desktop/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="Peekturn Desktop — macOS 开源屏幕 OCR 取词与语境词典">
+  <meta property="og:description" content="本地优先的 macOS Apple Silicon 屏幕 OCR 取词工具（Bob 开源平替）。鼠标指向任意英文词按 Option+S，不切焦点、不传截图，即时获取语境解释。">
+  <meta property="og:url" content="https://wake-c.github.io/zh/projects/peekturn-desktop/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/peekturn-desktop-light.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Peekturn Desktop — macOS 开源屏幕 OCR 取词与语境词典">
+  <meta name="twitter:description" content="本地优先的 macOS Apple Silicon 屏幕 OCR 取词工具（Bob 开源平替）。鼠标指向任意英文词按 Option+S，不切焦点、不传截图，即时获取语境解释。">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/peekturn-desktop-light.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Peekturn Desktop",
+      "alternateName": "憩页桌面版",
+      "operatingSystem": "macOS 15+ (Apple Silicon)",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "0.2.0",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://wake-c.github.io/zh/projects/peekturn-desktop/",
+      "codeRepository": "https://github.com/Wake-C/inlineExplain",
+      "downloadUrl": "https://github.com/Wake-C/inlineExplain/releases/latest",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "它和 macOS 自带查询（Look Up）或 PopClip 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "自带查询依赖系统选词，在视频字幕、图片文字和部分 Electron/PDF 界面上经常失效；Peekturn Desktop 直接基于本机 Apple Vision OCR 识别屏幕可见像素，并把附近句子作为语境交给 AI 解释。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "扫描版 PDF、图片或视频里的文字能查吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只要文字在屏幕上清晰可见且允许截图（不受 DRM 保护），ScreenCaptureKit + Apple Vision OCR 就能在本地识别出光标指向的单词和同列句子。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "屏幕截图会上传到云端吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。只在按下 Option+S 时采集鼠标周边 920×440 pt 区域，图片仅留存在本机内存中，绝不落盘、记录日志或上传；只有规范化后的单词和前后至多 30 词的文本语境发往你自备的模型端点。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/zh/#tools-overview">作品</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/inlineExplain" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn" href="/projects/peekturn-desktop/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn is-active" href="/zh/projects/peekturn-desktop/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 返回首页</a>
+      <span>/</span>
+      <span>Peekturn Desktop</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/peekturn-desktop.png" width="68" height="68" alt="Peekturn 桌面版 icon">
+        <div>
+          <h1 class="product-title">Peekturn 桌面版</h1>
+          <p class="product-tagline">鼠标指向任意英文词，按下 Option+S。无需选中或复制，连同附近可见的句子一起读懂它。</p>
+          <div class="product-chips">
+            <span class="chip chip-accent">macOS 15+ · Apple Silicon</span>
+            <span class="chip chip-version tabular">v0.2.0</span>
+            <span class="chip">Apache-2.0</span>
+            <span class="chip">Apple Vision OCR · 钥匙串</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/inlineExplain/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载 macOS DMG (v0.2.0)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/inlineExplain" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="media-toolbar">
+        <div class="segmented" role="tablist" aria-label="Theme preview" data-theme-switch="dt-preview-box">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-theme-val="light"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="44"/><path d="M128 24v24M128 208v24M24 128h24M208 128h24M54 54l17 17M185 185l17 17M54 202l17-17M185 71l17-17"/></svg> 浅色毛玻璃</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-theme-val="dark"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M210 152A84 84 0 0 1 104 46a84 84 0 1 0 106 106Z"/></svg> 深色 Focus Dark</button>
+        </div>
+      </div>
+      <div class="shot-grid-asymmetric">
+        <div id="dt-preview-box">
+          <figure class="figure-card" data-theme-panel="light">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-desktop-light.webp" data-cap="Peekturn 桌面版浮窗查词卡片（浅色 Crystal Liquid Glass）">
+              <img src="/assets/screenshots/peekturn-desktop-light.webp" width="1380" height="960" alt="Peekturn 桌面版浅色查词卡片">
+            </button>
+            <figcaption class="figure-caption">在原文旁一次测算高度弹出单屏免滚动卡片：美/英音标、核心词义、语境条、双语例句与近反义词。</figcaption>
+          </figure>
+          <figure class="figure-card" data-theme-panel="dark" hidden>
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-desktop-dark.webp" data-cap="Peekturn 桌面版深色主题 Focus Dark">
+              <img src="/assets/screenshots/peekturn-desktop-dark.webp" width="1380" height="960" loading="lazy" alt="Peekturn 桌面版深色查词卡片">
+            </button>
+            <figcaption class="figure-caption">Focus Dark 适配夜间阅读，不抢原应用焦点，也不切离当前全屏空间。</figcaption>
+          </figure>
+        </div>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-desktop-settings.webp" data-cap="Peekturn 桌面版设置窗口：API Key 存入 macOS 钥匙串">
+            <img src="/assets/screenshots/peekturn-desktop-settings.webp" width="1080" height="1518" loading="lazy" alt="Peekturn 桌面版设置窗口">
+          </button>
+          <figcaption class="figure-caption">API Key 按「协议 + 主机 + 端口」隔离存入 macOS 钥匙串（ADR-0005）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">指向并按下 Option+S：图片与视频里的词也能查</h2>
+      </div>
+      <div class="prose-block" style="max-width:72ch;">
+        <p>传统划词工具依赖 Accessibility API，遇到 PDF、终端、画布或视频字幕时经常失灵。Peekturn Desktop（原名 inlineExplain）是面向 macOS 场景的轻量开源 Bob 替代方案：不需要划选，也不打断阅读焦点，按 ⌥S 即在原词旁弹出释义。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">本地优先：基于 ScreenCaptureKit 与 Apple Vision OCR</h2>
+      </div>
+      <table class="spec-table">
+        <tr><th>技术栈</th><td>Go 1.27 + <code>mygo</code> · Swift helper (<code>ScreenCaptureKit</code> + Apple <code>Vision</code> <code>.accurate</code> OCR) · Phosphor Icons (MIT)</td></tr>
+        <tr><th>屏幕截图</th><td>仅按快捷键时采集 <code>920×440 pt</code> 区域，留存内存，不落盘、不上传。</td></tr>
+        <tr><th>密钥隔离</th><td>API Key 按服务来源隔离存入 macOS 钥匙串（ADR-0005），发音优先调用有道词典免 Key 接口，失败退回系统语音。</td></tr>
+      </table>
+      <div class="notice-box"><strong>首次打开提示：</strong>发布包使用自签名证书（未通过 Apple 公证）。仅在信任来源时前往「系统设置 → 隐私与安全性 → 仍要打开」，并授予屏幕录制权限。</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Peekturn 跨平台生态</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card" href="/zh/projects/peekturn/">
+          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn (Android) icon">
+          <div>
+            <strong>Peekturn (Android)</strong>
+            <span>Android 英文原版阅读器与视频查词</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/zh/projects/peekturn-extension/">
+          <img src="/assets/icons/peekturn-extension.png" width="40" height="40" alt="Peekturn for YouTube icon">
+          <div>
+            <strong>Peekturn for YouTube</strong>
+            <span>YouTube 字幕合并与点词扩展</span>
+          </div>
+        </a>
+        <a class="cluster-card is-current" href="/zh/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS 屏幕 OCR 悬停查词</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">更多开源 macOS 效率工具</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card is-current" href="/zh/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS 屏幕 OCR 悬停查词</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/zh/projects/puck/">
+          <img src="/assets/icons/puck.png" width="40" height="40" alt="Puck icon">
+          <div>
+            <strong>Puck</strong>
+            <span>按住空格秒切 macOS 应用</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/zh/projects/mettings/">
+          <img src="/assets/icons/mettings.png" width="40" height="40" alt="Mettings icon">
+          <div>
+            <strong>Mettings</strong>
+            <span>离线 macOS 会议录音与转写</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>它和 macOS 自带查询（Look Up）或 PopClip 有什么区别？</summary>
+          <div class="faq-answer">自带查询依赖系统选词，在视频字幕、图片文字和部分 Electron/PDF 界面上经常失效；Peekturn Desktop 直接基于本机 Apple Vision OCR 识别屏幕可见像素，并把附近句子作为语境交给 AI 解释。</div>
+        </details>
+        <details class="faq-item">
+          <summary>扫描版 PDF、图片或视频里的文字能查吗？</summary>
+          <div class="faq-answer">只要文字在屏幕上清晰可见且允许截图（不受 DRM 保护），ScreenCaptureKit + Apple Vision OCR 就能在本地识别出光标指向的单词和同列句子。</div>
+        </details>
+        <details class="faq-item">
+          <summary>屏幕截图会上传到云端吗？</summary>
+          <div class="faq-answer">不会。只在按下 Option+S 时采集鼠标周边 920×440 pt 区域，图片仅留存在本机内存中，绝不落盘、记录日志或上传；只有规范化后的单词和前后至多 30 词的文本语境发往你自备的模型端点。</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/zh/projects/peekturn-extension/">
+        <span class="pager-dir">← 上一个作品</span>
+        <span class="pager-name">Peekturn for YouTube</span>
+      </a>
+      <a class="pager-link next" href="/zh/projects/side-ai/">
+        <span class="pager-dir">下一个作品 →</span>
+        <span class="pager-name">Side AI</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/zh/">返回首页</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>

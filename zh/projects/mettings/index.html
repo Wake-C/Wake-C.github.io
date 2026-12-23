@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mettings — macOS 离线本地会议录音与转写工具 (Apple Silicon)</title>
+  <meta name="description" content="Mettings 是开源、本地优先的 macOS Apple Silicon 会议录音转文字 App（Granola / MacWhisper 开源平替）。录音与转写默认全离线保存在本机。">
+  
+  <link rel="canonical" href="https://wake-c.github.io/zh/projects/mettings/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/mettings/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/mettings/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/mettings/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="Mettings — macOS 离线本地会议录音与转写工具 (Apple Silicon)">
+  <meta property="og:description" content="Mettings 是开源、本地优先的 macOS Apple Silicon 会议录音转文字 App（Granola / MacWhisper 开源平替）。录音与转写默认全离线保存在本机。">
+  <meta property="og:url" content="https://wake-c.github.io/zh/projects/mettings/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/mettings-main.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mettings — macOS 离线本地会议录音与转写工具 (Apple Silicon)">
+  <meta name="twitter:description" content="Mettings 是开源、本地优先的 macOS Apple Silicon 会议录音转文字 App（Granola / MacWhisper 开源平替）。录音与转写默认全离线保存在本机。">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/mettings-main.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Mettings",
+      "operatingSystem": "macOS 15+ (Apple Silicon)",
+      "applicationCategory": "ProductivityApplication",
+      "softwareVersion": "0.2.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://wake-c.github.io/zh/projects/mettings/",
+      "codeRepository": "https://github.com/Wake-C/mettings",
+      "downloadUrl": "https://github.com/Wake-C/mettings/releases/latest",
+      "description": "Local-first macOS meeting recorder and offline meeting transcription app for Apple Silicon.",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mettings 可以完全离线做会议录音和转写吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。安装 FFmpeg 即可离线录音；按需下载本地语音模型（默认 Qwen3-ASR 0.6B，亦可选 SenseVoice、FireRedASR2-AED、Qwen3-ASR 1.7B）及 CAM++/Pyannote 后，转写和声音标注均完全在本机离线完成，音频不会离开 Mac。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "它和 MacWhisper、Granola 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mettings 以 MIT 协议开源，强调「先录音、再按需选模型转写」，每次转写保留独立版本，失败不会覆盖已有成功稿件；并自带「桌边守候」静音过滤模式。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要 Apple Silicon 吗？支持哪些可选在线服务？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "v0.2.0 面向 macOS 15+ 与 Apple Silicon (arm64)。除本地模型外，也支持可选接入 OpenAI 兼容转写、火山引擎 SeedASR 或在线标题生成，API 密钥存入 macOS 钥匙串。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/zh/#tools-overview">作品</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/mettings" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn" href="/projects/mettings/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn is-active" href="/zh/projects/mettings/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 返回首页</a>
+      <span>/</span>
+      <span>Mettings</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/mettings.png" width="68" height="68" alt="Mettings icon">
+        <div>
+          <h1 class="product-title">Mettings</h1>
+          <p class="product-tagline">本地优先的 macOS 会议录音与离线转写笔记本——音频先保存在本机，按自己的节奏转写和整理。</p>
+          <div class="product-chips">
+            <span class="chip chip-sage">macOS 15+ · Apple Silicon</span>
+            <span class="chip chip-version tabular">v0.2.0</span>
+            <span class="chip">MIT</span>
+            <span class="chip">离线 Qwen3-ASR 0.6B</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/mettings/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载 macOS 版 (v0.2.0)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/mettings" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="shot-grid-asymmetric">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/mettings-main.webp" data-cap="Mettings 主界面：会议录音与桌边守候双模式">
+            <img src="/assets/screenshots/mettings-main.webp" width="1440" height="961" alt="Mettings 本地会议录音主界面">
+          </button>
+          <figcaption class="figure-caption">安静的鼠尾草绿会议笔记本：左侧切换会议录音与桌边守候，右侧内置目录浏览器与转写阅读区。</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/mettings-settings.webp" data-cap="Mettings 设置窗口：本地转写模型按需下载">
+            <img src="/assets/screenshots/mettings-settings.webp" width="1080" height="1228" loading="lazy" alt="Mettings 设置界面">
+          </button>
+          <figcaption class="figure-caption">默认选择本机 Qwen3-ASR 0.6B（离线可用），组件安装均校验固定 SHA-256。</figcaption>
+        </figure>
+      </div>
+      <div class="pipeline" aria-label="Local-first audio pipeline">
+        <div class="pipe-step"><strong>1. 录音或导入</strong><span>会议录音、桌边守候或本地音频</span></div>
+        <div class="pipe-step"><strong>2. 原样落盘</strong><span>FFmpeg 写入本机目录先保音频</span></div>
+        <div class="pipe-step"><strong>3. 按需转写</strong><span>离线本地模型或可选在线服务</span></div>
+        <div class="pipe-step"><strong>4. 版本留存</strong><span>失败不覆盖先前成功稿件</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">在 Apple Silicon 上全离线完成会议录音与转写</h2>
+      </div>
+      <div class="narrative-grid">
+        <div class="prose-block">
+          <h3>云端会议助手的本地开源替代</h3>
+          <p>Mettings（注意拼写为双 t）让你不必把敏感讨论默认上传云端：录音保存在 <code>~/Documents/mettings</code>，支持纯本地麦克风录制或导入已有音频。无 Python 运行时依赖，Go 1.27 + <code>mygo</code> 直接打包原生应用。</p>
+        </div>
+        <div class="prose-block">
+          <h3>说话人建议与隐私提示</h3>
+          <p>CAM++ 与 Pyannote 声纹聚类仅作为可修正建议，不会在纯文本返回时凭空捏造说话人姓名。请在录音前取得参与者同意。发布包为持久自签名证书（未通过 Apple 公证）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Mettings 对比 MacWhisper 与 Granola</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="">维度</th><th class="col-self">Mettings</th><th class="">MacWhisper</th><th class="">Granola</th></tr></thead>
+          <tbody>
+          <tr><th>开源协议</th><td class="col-self">MIT</td><td class="">闭源付费</td><td class="">闭源订阅</td></tr>
+          <tr><th>离线本地模型</th><td class="col-self">Qwen3-ASR / SenseVoice / FireRed</td><td class="">Whisper / Parakeet</td><td class="">云端为主</td></tr>
+          <tr><th>版本留存</th><td class="col-self">每次转写独立留存版本</td><td class="">单稿为主</td><td class="">云端笔记</td></tr>
+          <tr><th>桌边守候模式</th><td class="col-self">自动保留语音跳过静音</td><td class="">无</td><td class="">无</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">更多开源 macOS 效率工具</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card" href="/zh/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS 屏幕 OCR 悬停查词</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/zh/projects/puck/">
+          <img src="/assets/icons/puck.png" width="40" height="40" alt="Puck icon">
+          <div>
+            <strong>Puck</strong>
+            <span>按住空格秒切 macOS 应用</span>
+          </div>
+        </a>
+        <a class="cluster-card is-current" href="/zh/projects/mettings/">
+          <img src="/assets/icons/mettings.png" width="40" height="40" alt="Mettings icon">
+          <div>
+            <strong>Mettings</strong>
+            <span>离线 macOS 会议录音与转写</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Mettings 可以完全离线做会议录音和转写吗？</summary>
+          <div class="faq-answer">可以。安装 FFmpeg 即可离线录音；按需下载本地语音模型（默认 Qwen3-ASR 0.6B，亦可选 SenseVoice、FireRedASR2-AED、Qwen3-ASR 1.7B）及 CAM++/Pyannote 后，转写和声音标注均完全在本机离线完成，音频不会离开 Mac。</div>
+        </details>
+        <details class="faq-item">
+          <summary>它和 MacWhisper、Granola 有什么区别？</summary>
+          <div class="faq-answer">Mettings 以 MIT 协议开源，强调「先录音、再按需选模型转写」，每次转写保留独立版本，失败不会覆盖已有成功稿件；并自带「桌边守候」静音过滤模式。</div>
+        </details>
+        <details class="faq-item">
+          <summary>需要 Apple Silicon 吗？支持哪些可选在线服务？</summary>
+          <div class="faq-answer">v0.2.0 面向 macOS 15+ 与 Apple Silicon (arm64)。除本地模型外，也支持可选接入 OpenAI 兼容转写、火山引擎 SeedASR 或在线标题生成，API 密钥存入 macOS 钥匙串。</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/zh/projects/puck/">
+        <span class="pager-dir">← 上一个作品</span>
+        <span class="pager-name">Puck</span>
+      </a>
+      <a class="pager-link next" href="/zh/projects/peekturn/">
+        <span class="pager-dir">下一个作品 →</span>
+        <span class="pager-name">Peekturn (Android)</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/zh/">返回首页</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>

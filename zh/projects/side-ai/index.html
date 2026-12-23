@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side AI — 免 API Key 的开源 ChatGPT 与 Gemini 侧边栏插件</title>
+  <meta name="description" content="开源 Chromium MV3 侧边栏插件（Sider / Monica 开源平替），直接复用你自己的 ChatGPT 和 Gemini 网页会话：零 API Key、零后端、支持拖拽加宽网页对话栏。">
+  
+  <link rel="canonical" href="https://wake-c.github.io/zh/projects/side-ai/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/side-ai/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/side-ai/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/side-ai/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="Side AI — 免 API Key 的开源 ChatGPT 与 Gemini 侧边栏插件">
+  <meta property="og:description" content="开源 Chromium MV3 侧边栏插件（Sider / Monica 开源平替），直接复用你自己的 ChatGPT 和 Gemini 网页会话：零 API Key、零后端、支持拖拽加宽网页对话栏。">
+  <meta property="og:url" content="https://wake-c.github.io/zh/projects/side-ai/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/side-ai-panel.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Side AI — 免 API Key 的开源 ChatGPT 与 Gemini 侧边栏插件">
+  <meta name="twitter:description" content="开源 Chromium MV3 侧边栏插件（Sider / Monica 开源平替），直接复用你自己的 ChatGPT 和 Gemini 网页会话：零 API Key、零后端、支持拖拽加宽网页对话栏。">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/side-ai-panel.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Side AI",
+      "operatingSystem": "Chrome, Brave, Edge, Arc, Chromium 114+",
+      "applicationCategory": "BrowserApplication",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://wake-c.github.io/zh/projects/side-ai/",
+      "codeRepository": "https://github.com/Wake-C/side-ai",
+      "downloadUrl": "https://github.com/Wake-C/side-ai/releases/latest",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Side AI 和 Sider、Monica、Merlin 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sider、Monica 等扩展通常要求注册账号并走自家付费额度与中转服务器；Side AI 完全开源（MIT），零第三方后端，直接把你已登录的 ChatGPT 与 Gemini 网页放进侧边栏。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的网页内容和对话会经过第三方服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。点击 Page、Select、Shot 或 Full 时，提取的文本或截图只直接附加到你本地浏览器里的 Gemini/ChatGPT 输入框，由你自己决定何时点击发送。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "宽屏宽度控制怎么用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "打开完整的 chatgpt.com 或 gemini.google.com 标签页时，右上角会出现一个安静的 30px 小胶囊，展开后可选 Native、Wide (80%)、Full (100%) 或 50%–100% 平滑调整主对话宽度，并自动跨标签同步。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/zh/#tools-overview">作品</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/side-ai" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn" href="/projects/side-ai/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn is-active" href="/zh/projects/side-ai/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 返回首页</a>
+      <span>/</span>
+      <span>Side AI</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/side-ai.png" width="68" height="68" alt="Side AI icon">
+        <div>
+          <h1 class="product-title">Side AI</h1>
+          <p class="product-tagline">把 Gemini 和 ChatGPT 装进同一个 Chromium 侧边栏——免 API Key、零后端、附带网页版对话栏加宽控制。</p>
+          <div class="product-chips">
+            <span class="chip chip-indigo">Chrome · Brave · Edge · Arc</span>
+            <span class="chip chip-version tabular">v1.3.0</span>
+            <span class="chip">MIT</span>
+            <span class="chip">零 API Key · 零遥测</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/side-ai/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载扩展包 (v1.3.0)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/side-ai" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="shot-grid-2">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/side-ai-panel.webp" data-cap="Side AI 侧边栏与网页并排预览">
+            <img src="/assets/screenshots/side-ai-panel.webp" width="1500" height="878" alt="Side AI 侧边栏预览">
+          </button>
+          <figcaption class="figure-caption">底部 42px 工具条：一键切换 Gemini / ChatGPT，快速附上 Page Markdown、选区 Select、可视截图 Shot 或拼接长图 Full。</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/side-ai-wide.webp" data-cap="宽屏阅读控制：把 ChatGPT 窄栏从 768px 展开到 1,031px (90%)">
+            <img src="/assets/screenshots/side-ai-wide.webp" width="1500" height="878" alt="Side AI 宽屏宽度控制">
+          </button>
+          <figcaption class="figure-caption">内置宽屏宽度胶囊：展开支持 Native / Wide (80%) / Full (100%) 与 50%–100% 滑块，跨标签实时同步。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="narrative-grid">
+        <div class="prose-block">
+          <h2>直接复用你的 ChatGPT 与 Gemini 网页会话（免 API Key）</h2>
+          <p>按 ⌘B（或 Ctrl+B）即可呼出侧边栏。新开对话自动把当前网页提取为 Markdown 并附上可视区域截图，由你决定何时发送。每个标签页独立记住当前模型与对话 URL。</p>
+        </div>
+        <div class="prose-block">
+          <h2>平滑调节 ChatGPT 与 Gemini 网页版主对话宽度</h2>
+          <p>完整网页默认把内容限制在 708–768px 的窄居中列里。Side AI 注入一个隔离在 Shadow DOM 内的宽屏控制器（零 <code>innerHTML</code>，兼容 Gemini Trusted Types CSP），让表格和长代码块舒适铺开。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Side AI 对比 Sider / Monica</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="">维度</th><th class="col-self">Side AI</th><th class="">Sider / Monica</th></tr></thead>
+          <tbody>
+          <tr><th>开源协议</th><td class="col-self">MIT</td><td class="">闭源</td></tr>
+          <tr><th>API Key / 付费</th><td class="col-self">免 Key，复用网页订阅</td><td class="">积分/订阅制</td></tr>
+          <tr><th>第三方中转</th><td class="col-self">无（100% 浏览器本地）</td><td class="">云端中转</td></tr>
+          <tr><th>网页版加宽控制</th><td class="col-self">内置 50%–100% 宽度滑块</td><td class="">无</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">快速安装（零构建步骤）</h2>
+      </div>
+      <div class="code-block">
+        <pre id="sideai-clone">git clone https://github.com/Wake-C/side-ai.git</pre>
+        <button type="button" class="copy-btn" data-copy-target="sideai-clone">复制</button>
+      </div>
+      <p class="card-note">打开 <code>chrome://extensions</code> → 开启开发者模式 → 加载已解压的扩展程序即可使用。仅对扩展自身 <code>sub_frame</code> 放宽嵌入限制，不影响普通标签页。</p>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Side AI 和 Sider、Monica、Merlin 有什么区别？</summary>
+          <div class="faq-answer">Sider、Monica 等扩展通常要求注册账号并走自家付费额度与中转服务器；Side AI 完全开源（MIT），零第三方后端，直接把你已登录的 ChatGPT 与 Gemini 网页放进侧边栏。</div>
+        </details>
+        <details class="faq-item">
+          <summary>我的网页内容和对话会经过第三方服务器吗？</summary>
+          <div class="faq-answer">不会。点击 Page、Select、Shot 或 Full 时，提取的文本或截图只直接附加到你本地浏览器里的 Gemini/ChatGPT 输入框，由你自己决定何时点击发送。</div>
+        </details>
+        <details class="faq-item">
+          <summary>宽屏宽度控制怎么用？</summary>
+          <div class="faq-answer">打开完整的 chatgpt.com 或 gemini.google.com 标签页时，右上角会出现一个安静的 30px 小胶囊，展开后可选 Native、Wide (80%)、Full (100%) 或 50%–100% 平滑调整主对话宽度，并自动跨标签同步。</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/zh/projects/peekturn-desktop/">
+        <span class="pager-dir">← 上一个作品</span>
+        <span class="pager-name">Peekturn Desktop</span>
+      </a>
+      <a class="pager-link next" href="/zh/projects/puck/">
+        <span class="pager-dir">下一个作品 →</span>
+        <span class="pager-name">Puck</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/zh/">返回首页</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>

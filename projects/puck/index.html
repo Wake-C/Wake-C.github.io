@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puck — Open-Source Fast macOS App Switcher (Space + Key)</title>
+  <meta name="description" content="Ultra-lightweight, open-source macOS app launcher and switcher. Hold Spacebar plus one key to jump between apps instantly—skip endless Cmd+Tab cycling.">
+  
+  <link rel="canonical" href="https://wake-c.github.io/projects/puck/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/puck/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/puck/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/puck/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="Puck — Open-Source Fast macOS App Switcher (Space + Key)">
+  <meta property="og:description" content="Ultra-lightweight, open-source macOS app launcher and switcher. Hold Spacebar plus one key to jump between apps instantly—skip endless Cmd+Tab cycling.">
+  <meta property="og:url" content="https://wake-c.github.io/projects/puck/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Puck — Open-Source Fast macOS App Switcher (Space + Key)">
+  <meta name="twitter:description" content="Ultra-lightweight, open-source macOS app launcher and switcher. Hold Spacebar plus one key to jump between apps instantly—skip endless Cmd+Tab cycling.">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/og-cover.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Puck",
+      "operatingSystem": "macOS 13+ (Apple Silicon)",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "0.1.11",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://wake-c.github.io/projects/puck/",
+      "codeRepository": "https://github.com/Wake-C/Puck",
+      "downloadUrl": "https://github.com/Wake-C/Puck/releases/latest",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does holding Spacebar interfere with fast typing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Puck combines a tunable 200ms Hold delay with 200ms Typing protection. Normal taps always insert a space, and Space presses right after typing stay in typing mode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Puck an open-source alternative to rcmd on macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both replace dynamic Cmd+Tab cycling with direct key-to-app muscle memory. Puck is MIT open source and anchors shortcuts to the thumb-friendly Spacebar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Puck different from Raycast or Alfred?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Command launchers shine for search, snippets, and scripts. Puck does one tiny job faster: hold Space and tap a mapped key to switch apps without opening a launcher bar."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/#tools-overview">Projects</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/Puck" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn is-active" href="/projects/puck/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn" href="/zh/projects/puck/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Back to home</a>
+      <span>/</span>
+      <span>Puck</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/puck.png" width="68" height="68" alt="Puck icon">
+        <div>
+          <h1 class="product-title">Puck</h1>
+          <p class="product-tagline">Hold Spacebar + one key for instant muscle-memory app switching on macOS—no endless Cmd+Tab cycling.</p>
+          <div class="product-chips">
+            <span class="chip chip-mint">macOS 13+ · Apple Silicon</span>
+            <span class="chip chip-version tabular">v0.1.11</span>
+            <span class="chip">MIT</span>
+            <span class="chip">Accessibility only</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/Puck/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> Download DMG (v0.1.11)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/Puck" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="puck-sim" id="puck-sim">
+        <div class="puck-sim-head">
+          <strong style="font-size:1.05rem;color:#143625;text-wrap:balance;">Interactive Demo: Hold Space for 200ms</strong>
+          <span class="puck-sim-status"><span class="puck-dot" aria-hidden="true"></span><span id="puck-status-text">Typing mode</span></span>
+        </div>
+        <div class="puck-keys-row">
+          <button type="button" class="puck-target-btn is-active" data-puck-key="B" data-puck-app="Brave"><kbd>B</kbd><span>Brave</span></button>
+          <button type="button" class="puck-target-btn" data-puck-key="G" data-puck-app="Chrome"><kbd>G</kbd><span>Chrome</span></button>
+          <button type="button" class="puck-target-btn" data-puck-key="T" data-puck-app="Terminal"><kbd>T</kbd><span>Terminal</span></button>
+          <button type="button" class="puck-target-btn" data-puck-key="N" data-puck-app="Notes"><kbd>N</kbd><span>Notes</span></button>
+        </div>
+        <button type="button" class="puck-space-btn" id="puck-space-btn">
+          <span class="puck-space-fill" id="puck-space-fill" aria-hidden="true"></span>
+          <span class="puck-space-label">Hold Space · 200ms</span>
+        </button>
+        <div class="puck-sim-log" id="puck-sim-log">Hold Space (button or keyboard) for 200ms, then tap B, G, T, or N.</div>
+      </div>
+      <p class="card-note">Note: This repo ships without screenshots; the interactive widget above demonstrates the real 200ms Hold delay behavior.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Hold Spacebar + One Key: Instant Muscle-Memory App Switching</h2>
+      </div>
+      <div class="narrative-grid">
+        <div class="prose-block">
+          <p>v0.1.11 refines rapid chained switching: tap the next mapped key before releasing the previous one, and stale activations never steal focus back.</p>
+        </div>
+        <div class="prose-block">
+          <p>Built with Go 1.27 + <code>mygo</code> and native Objective-C / C event taps (<code>input_darwin.m</code>). Requires Accessibility permission only—zero keystroke logging.</p>
+        </div>
+      </div>
+      <div class="notice-box"><strong>First launch note:</strong> Self-signed Apple Silicon DMG (not Apple-notarized). Allow under System Settings → Privacy &amp; Security → Open Anyway if prompted.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Puck vs. Cmd+Tab, AltTab &amp; rcmd</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="">Aspect</th><th class="col-self">Puck</th><th class="">Cmd+Tab / AltTab</th><th class="">rcmd</th></tr></thead>
+          <tbody>
+          <tr><th>Open Source</th><td class="col-self">MIT</td><td class="">Built-in / GPL</td><td class="">Paid proprietary</td></tr>
+          <tr><th>Switching</th><td class="col-self">Space + fixed key</td><td class="">Recency-ordered cycle</td><td class="">Right Cmd + initial</td></tr>
+          <tr><th>Muscle Memory</th><td class="col-self">Fixed mapping, zero scan</td><td class="">Order changes constantly</td><td class="">Fixed</td></tr>
+          <tr><th>Permissions</th><td class="col-self">Accessibility only</td><td class="">System / Accessibility+Screen</td><td class="">Accessibility</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">More Open-Source macOS Tools</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card" href="/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS screen OCR dictionary</span>
+          </div>
+        </a>
+        <a class="cluster-card is-current" href="/projects/puck/">
+          <img src="/assets/icons/puck.png" width="40" height="40" alt="Puck icon">
+          <div>
+            <strong>Puck</strong>
+            <span>Hold-Space macOS app switcher</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/projects/mettings/">
+          <img src="/assets/icons/mettings.png" width="40" height="40" alt="Mettings icon">
+          <div>
+            <strong>Mettings</strong>
+            <span>Offline macOS meeting recorder</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does holding Spacebar interfere with fast typing?</summary>
+          <div class="faq-answer">No. Puck combines a tunable 200ms Hold delay with 200ms Typing protection. Normal taps always insert a space, and Space presses right after typing stay in typing mode.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Puck an open-source alternative to rcmd on macOS?</summary>
+          <div class="faq-answer">Yes. Both replace dynamic Cmd+Tab cycling with direct key-to-app muscle memory. Puck is MIT open source and anchors shortcuts to the thumb-friendly Spacebar.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How is Puck different from Raycast or Alfred?</summary>
+          <div class="faq-answer">Command launchers shine for search, snippets, and scripts. Puck does one tiny job faster: hold Space and tap a mapped key to switch apps without opening a launcher bar.</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/projects/side-ai/">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Side AI</span>
+      </a>
+      <a class="pager-link next" href="/projects/mettings/">
+        <span class="pager-dir">Next →</span>
+        <span class="pager-name">Mettings</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>

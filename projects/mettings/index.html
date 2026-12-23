@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mettings — Offline macOS Meeting Recorder &amp; Transcription</title>
+  <meta name="description" content="Mettings is an open-source, local-first meeting recorder and transcription app for Apple Silicon Macs. Keep meeting audio and transcripts offline and private.">
+  
+  <link rel="canonical" href="https://wake-c.github.io/projects/mettings/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/mettings/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/mettings/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/mettings/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="Mettings — Offline macOS Meeting Recorder &amp; Transcription">
+  <meta property="og:description" content="Mettings is an open-source, local-first meeting recorder and transcription app for Apple Silicon Macs. Keep meeting audio and transcripts offline and private.">
+  <meta property="og:url" content="https://wake-c.github.io/projects/mettings/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/mettings-main.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mettings — Offline macOS Meeting Recorder &amp; Transcription">
+  <meta name="twitter:description" content="Mettings is an open-source, local-first meeting recorder and transcription app for Apple Silicon Macs. Keep meeting audio and transcripts offline and private.">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/mettings-main.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Mettings",
+      "operatingSystem": "macOS 15+ (Apple Silicon)",
+      "applicationCategory": "ProductivityApplication",
+      "softwareVersion": "0.2.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://wake-c.github.io/projects/mettings/",
+      "codeRepository": "https://github.com/Wake-C/mettings",
+      "downloadUrl": "https://github.com/Wake-C/mettings/releases/latest",
+      "description": "Local-first macOS meeting recorder and offline meeting transcription app for Apple Silicon.",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Mettings really work 100% offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Recording needs only FFmpeg. Once your chosen local ASR model (Qwen3-ASR 0.6B by default, plus SenseVoice, FireRedASR2-AED, or Qwen3-ASR 1.7B) and CAM++/Pyannote components are installed, transcription and speaker suggestions run fully offline on your Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Mettings compare to MacWhisper or Granola?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mettings is MIT open source and decouples recording from transcription. Every transcription run keeps its own version so failures never overwrite prior transcripts, and Desk mode retains detected speech while skipping long silence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What hardware is required, and can I use cloud models optionally?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "v0.2.0 requires macOS 15+ on Apple Silicon (arm64). Optional OpenAI-compatible ASR, Volcengine SeedASR, and online title generation are supported with keys stored in macOS Keychain."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/#tools-overview">Projects</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/mettings" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn is-active" href="/projects/mettings/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn" href="/zh/projects/mettings/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Back to home</a>
+      <span>/</span>
+      <span>Mettings</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/mettings.png" width="68" height="68" alt="Mettings icon">
+        <div>
+          <h1 class="product-title">Mettings</h1>
+          <p class="product-tagline">An open-source, local-first meeting recorder and offline meeting transcription app for Apple Silicon Macs.</p>
+          <div class="product-chips">
+            <span class="chip chip-sage">macOS 15+ · Apple Silicon</span>
+            <span class="chip chip-version tabular">v0.2.0</span>
+            <span class="chip">MIT</span>
+            <span class="chip">Offline Qwen3-ASR 0.6B</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/mettings/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> Download macOS (v0.2.0)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/mettings" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="shot-grid-asymmetric">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/mettings-main.webp" data-cap="Mettings main window: Meeting and Desk modes">
+            <img src="/assets/screenshots/mettings-main.webp" width="1440" height="961" alt="Mettings offline meeting recorder main window">
+          </button>
+          <figcaption class="figure-caption">A calm sage meeting notebook: capture modes on the left, in-app folder browser and transcript reader on the right.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/mettings-settings.webp" data-cap="Mettings settings: local ASR model selection">
+            <img src="/assets/screenshots/mettings-settings.webp" width="1080" height="1228" loading="lazy" alt="Mettings settings window">
+          </button>
+          <figcaption class="figure-caption">Offline Qwen3-ASR 0.6B by default; installers verify pinned SHA-256 hashes.</figcaption>
+        </figure>
+      </div>
+      <div class="pipeline" aria-label="Local-first audio pipeline">
+        <div class="pipe-step"><strong>1. Capture / Import</strong><span>Meeting, Desk mode, or audio file</span></div>
+        <div class="pipe-step"><strong>2. Local Save</strong><span>Saved to ~/Documents/mettings</span></div>
+        <div class="pipe-step"><strong>3. Optional ASR</strong><span>Local models or opt-in APIs</span></div>
+        <div class="pipe-step"><strong>4. Versioned Text</strong><span>Retries never hide prior text</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">100% Offline Meeting Recording & Transcription on Apple Silicon</h2>
+      </div>
+      <div class="narrative-grid">
+        <div class="prose-block">
+          <h3>Local-First Open-Source Alternative to Cloud Meeting Assistants</h3>
+          <p>Mettings records locally from your Mac microphone or imported audio files into <code>~/Documents/mettings</code>—keeping sensitive meeting audio and transcripts private on disk with zero Python runtime required.</p>
+        </div>
+        <div class="prose-block">
+          <h3>Speaker Review & Privacy Notes</h3>
+          <p>CAM++ and Pyannote clustering offers reviewable speaker suggestions without inventing names. Always obtain participant consent before recording. Signed with a persistent self-signed certificate (not Apple-notarized).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Mettings vs. MacWhisper &amp; Granola</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="">Aspect</th><th class="col-self">Mettings</th><th class="">MacWhisper</th><th class="">Granola</th></tr></thead>
+          <tbody>
+          <tr><th>Open Source</th><td class="col-self">MIT</td><td class="">Proprietary</td><td class="">Proprietary</td></tr>
+          <tr><th>Offline Models</th><td class="col-self">Qwen3-ASR / SenseVoice / FireRed</td><td class="">Whisper / Parakeet</td><td class="">Cloud-first</td></tr>
+          <tr><th>Versioning</th><td class="col-self">Versioned per run</td><td class="">Single transcript</td><td class="">Cloud notes</td></tr>
+          <tr><th>Desk Watch</th><td class="col-self">Skips quiet ambience</td><td class="">None</td><td class="">None</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">More Open-Source macOS Tools</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card" href="/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS screen OCR dictionary</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/projects/puck/">
+          <img src="/assets/icons/puck.png" width="40" height="40" alt="Puck icon">
+          <div>
+            <strong>Puck</strong>
+            <span>Hold-Space macOS app switcher</span>
+          </div>
+        </a>
+        <a class="cluster-card is-current" href="/projects/mettings/">
+          <img src="/assets/icons/mettings.png" width="40" height="40" alt="Mettings icon">
+          <div>
+            <strong>Mettings</strong>
+            <span>Offline macOS meeting recorder</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does Mettings really work 100% offline?</summary>
+          <div class="faq-answer">Yes. Recording needs only FFmpeg. Once your chosen local ASR model (Qwen3-ASR 0.6B by default, plus SenseVoice, FireRedASR2-AED, or Qwen3-ASR 1.7B) and CAM++/Pyannote components are installed, transcription and speaker suggestions run fully offline on your Mac.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How does Mettings compare to MacWhisper or Granola?</summary>
+          <div class="faq-answer">Mettings is MIT open source and decouples recording from transcription. Every transcription run keeps its own version so failures never overwrite prior transcripts, and Desk mode retains detected speech while skipping long silence.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What hardware is required, and can I use cloud models optionally?</summary>
+          <div class="faq-answer">v0.2.0 requires macOS 15+ on Apple Silicon (arm64). Optional OpenAI-compatible ASR, Volcengine SeedASR, and online title generation are supported with keys stored in macOS Keychain.</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/projects/puck/">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Puck</span>
+      </a>
+      <a class="pager-link next" href="/projects/peekturn/">
+        <span class="pager-dir">Next →</span>
+        <span class="pager-name">Peekturn (Android)</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>

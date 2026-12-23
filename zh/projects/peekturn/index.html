@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>憩页 Peekturn — 开源 Android 英文原版书阅读器与语境词典</title>
+  <meta name="description" content="开源英语沉浸式阅读 App（LingQ 开源平替）。在 EPUB 原版书、网页文章与 YouTube 字幕里点词查词、听发音，并支持本机 OCR 跨 App 悬浮查词。">
+  
+  <link rel="canonical" href="https://wake-c.github.io/zh/projects/peekturn/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/peekturn/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/peekturn/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/peekturn/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="憩页 Peekturn — 开源 Android 英文原版书阅读器与语境词典">
+  <meta property="og:description" content="开源英语沉浸式阅读 App（LingQ 开源平替）。在 EPUB 原版书、网页文章与 YouTube 字幕里点词查词、听发音，并支持本机 OCR 跨 App 悬浮查词。">
+  <meta property="og:url" content="https://wake-c.github.io/zh/projects/peekturn/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/peekturn-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="憩页 Peekturn — 开源 Android 英文原版书阅读器与语境词典">
+  <meta name="twitter:description" content="开源英语沉浸式阅读 App（LingQ 开源平替）。在 EPUB 原版书、网页文章与 YouTube 字幕里点词查词、听发音，并支持本机 OCR 跨 App 悬浮查词。">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/peekturn-poster.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Peekturn",
+      "alternateName": "憩页",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "EducationalApplication",
+      "softwareVersion": "2.10.2",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://wake-c.github.io/zh/projects/peekturn/",
+      "codeRepository": "https://github.com/Wake-C/peekturn",
+      "downloadUrl": "https://github.com/Wake-C/peekturn/releases/latest",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Peekturn 和 LingQ、Readlang 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LingQ 和 Readlang 主打网页端与订阅制生词库；Peekturn 是开源、本地优先的 Android 原生阅读器，内置纪伯伦《先知》与离线词典，重点是让你不离开书页或视频字幕直接读懂当前语境。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "没有 API Key 能不能正常使用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。内置离线词典开箱即用，支持 EPUB 阅读、文章导入、字幕浏览与基础查词。只有需要 AI 结合上下文解释短语和生成双语例句时，才需自备模型服务 API Key。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么 Peekturn 不提供整本书双语对照翻译？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "持续看全文翻译很容易让视线滑向母语，真正能提升阅读能力的是保留原文语言，只在卡住的那个词或短语处快速看一眼释义，然后立刻回到原文继续读。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/zh/#tools-overview">作品</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/peekturn" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn" href="/projects/peekturn/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn is-active" href="/zh/projects/peekturn/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/zh/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> 返回首页</a>
+      <span>/</span>
+      <span>Peekturn (Android)</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/peekturn.png" width="68" height="68" alt="憩页 · Peekturn icon">
+        <div>
+          <h1 class="product-title">憩页 · Peekturn</h1>
+          <p class="product-tagline">读懂一个词，走近一个更大的世界。EPUB 原版书、网页文章、YouTube 字幕与跨 App 悬浮查词合一的开源 Android 英语阅读器。</p>
+          <div class="product-chips">
+            <span class="chip chip-accent">Android 8.0+</span>
+            <span class="chip chip-version tabular">v2.10.2</span>
+            <span class="chip">Apache-2.0</span>
+            <span class="chip">离线词典 · 可选 BYOK</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/peekturn/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> 下载 Android APK (v2.10.2)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/peekturn" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="video-showcase">
+        <div>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="/assets/screenshots/peekturn-poster.jpg" width="1280" height="1344">
+              <source src="https://cdn.jsdelivr.net/gh/Wake-C/peekturn-media@31054dd33aadd617d3a3b19945fa0d4312eab394/v2.10.0/02-agy-story/peekturn-2.10.0-promo-agy-story.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="card-note">45 秒演示视频（含配乐与音效，jsDelivr CDN）。展示阅读《先知》、NASA 文章导入、视频字幕点词与 Chrome 悬浮查词（本机 ML Kit OCR 实时识别）。</p>
+        </div>
+        <div class="video-aside">
+          <figure class="figure-card">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-contact-sheet.webp" data-cap="憩页 2.10.0 演示视频 12 幕分镜预览">
+              <img src="/assets/screenshots/peekturn-contact-sheet.webp" width="1400" height="1234" alt="憩页 12 幕分镜预览">
+            </button>
+            <figcaption class="figure-caption">12 幕分镜预览（点击放大）：书架、书页查词、排版设置、文章导入、合句字幕、仅音频模式、悬浮查词与深色主题。</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-landscape.webp" data-cap="v2.10.2 横屏仅音频时间轴与字幕工具栏">
+              <img src="/assets/screenshots/peekturn-landscape.webp" width="1400" height="630" loading="lazy" alt="Peekturn 横屏时间轴界面">
+            </button>
+            <figcaption class="figure-caption">v2.10.2 实机截图：横屏切换视频/纯音频模式，字幕与倍速时间轴保持稳定不抖动。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="phone-gallery">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-reader-seer.webp" data-cap="v2.10.2 EPUB 书页内查词弹窗（seer）">
+            <img src="/assets/screenshots/peekturn-reader-seer.webp" width="820" height="1822" loading="lazy" alt="EPUB 书页内查词弹窗">
+          </button>
+          <figcaption class="figure-caption">书页内查词：核心词义、语境解释、双语例句、近反义词与发音都在贴合内容高度的弹窗里。</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-video-light.webp" data-cap="v2.10.2 视频逐字稿点词查词（浅色）">
+            <img src="/assets/screenshots/peekturn-video-light.webp" width="820" height="1822" loading="lazy" alt="视频逐字稿查词浅色">
+          </button>
+          <figcaption class="figure-caption">视频阅读模式（浅色）：点开字幕里的长词也能保持稳定排版，关窗回到原句。</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-video-dark.webp" data-cap="v2.10.2 视频逐字稿点词查词（深色）">
+            <img src="/assets/screenshots/peekturn-video-dark.webp" width="820" height="1822" loading="lazy" alt="视频逐字稿查词深色">
+          </button>
+          <figcaption class="figure-caption">深色模式：夜间看视频与查词柔和护眼，解释/词典切换栏保持固定高度防跳动。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">不打断阅读节奏：EPUB、文章与 YouTube 字幕合一</h2>
+      </div>
+      <div class="narrative-grid">
+        <div class="prose-block">
+          <h3>设计背景</h3>
+          <p>很多英语学习工具把注意力放在背单词卡片和打卡连胜上，但真正想读完一本英文原版书或看完一段访谈视频时，最打断节奏的是频繁复制、切换词典、再找回刚才那一行。</p>
+          <p>Peekturn 把学习单位固定为「原文语境里的一次选词」：保留原书与原字幕的完整语言，安装即可打开内置的纪伯伦《先知》，不需要先注册账号或折腾 API Key。</p>
+        </div>
+        <div class="prose-block">
+          <h3>核心能力与隐私边界</h3>
+          <p>支持 Readium 3.1 排版与锁屏朗读、Substack/WordPress/Ghost 文章导入、YouTube 视频/仅音频双模式离线播放，以及基于本机 ML Kit OCR 的跨 App 悬浮查词。</p>
+          <p>书籍、字幕、阅读进度与学习统计仅保存在设备本机，API Key 加密存储。跨 App 悬浮查词默认关闭，截图与 OCR 识别结果不会写入解释缓存。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Peekturn 对比 LingQ、Readlang 与 ReadEra</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="">维度</th><th class="col-self">Peekturn</th><th class="">LingQ / Readlang</th><th class="">ReadEra</th></tr></thead>
+          <tbody>
+          <tr><th>开源协议</th><td class="col-self">Apache-2.0</td><td class="">闭源订阅</td><td class="">闭源免费/付费</td></tr>
+          <tr><th>离线与数据</th><td class="col-self">本地存储 + 离线词典</td><td class="">以云端账号为主</td><td class="">本地阅读</td></tr>
+          <tr><th>AI 语境解释</th><td class="col-self">可选 BYOK 自备 Key</td><td class="">内置付费额度</td><td class="">无内置语境 AI</td></tr>
+          <tr><th>覆盖场景</th><td class="col-self">EPUB + 文章 + YouTube + 跨 App OCR</td><td class="">网页/阅读器</td><td class="">电子书文档</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">架构与快速开始</h2>
+      </div>
+      <table class="spec-table">
+        <tr><th>技术栈</th><td>Kotlin · Jetpack Compose · Material 3 · Readium Kotlin Toolkit 3.1 · Google ML Kit Text Recognition · <code>minSdk 26</code> / <code>targetSdk 35</code></td></tr>
+        <tr><th>关键 ADR 决策</th><td>Readium 托管阅读器（ADR-0001）；Phosphor 矢量图标与纸艺猫自适应图标（ADR-0002）；横屏无损字幕几何（ADR-0004）；带 Tab 最小高度防抖的查词弹窗（ADR-0005）。</td></tr>
+        <tr><th>许可证</th><td>Apache-2.0（第三方声明见 <code>THIRD_PARTY_NOTICES.md</code>）</td></tr>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Peekturn 跨平台生态</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card is-current" href="/zh/projects/peekturn/">
+          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn (Android) icon">
+          <div>
+            <strong>Peekturn (Android)</strong>
+            <span>Android 英文原版阅读器与视频查词</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/zh/projects/peekturn-extension/">
+          <img src="/assets/icons/peekturn-extension.png" width="40" height="40" alt="Peekturn for YouTube icon">
+          <div>
+            <strong>Peekturn for YouTube</strong>
+            <span>YouTube 字幕合并与点词扩展</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/zh/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS 屏幕 OCR 悬停查词</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Peekturn 和 LingQ、Readlang 有什么区别？</summary>
+          <div class="faq-answer">LingQ 和 Readlang 主打网页端与订阅制生词库；Peekturn 是开源、本地优先的 Android 原生阅读器，内置纪伯伦《先知》与离线词典，重点是让你不离开书页或视频字幕直接读懂当前语境。</div>
+        </details>
+        <details class="faq-item">
+          <summary>没有 API Key 能不能正常使用？</summary>
+          <div class="faq-answer">可以。内置离线词典开箱即用，支持 EPUB 阅读、文章导入、字幕浏览与基础查词。只有需要 AI 结合上下文解释短语和生成双语例句时，才需自备模型服务 API Key。</div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么 Peekturn 不提供整本书双语对照翻译？</summary>
+          <div class="faq-answer">持续看全文翻译很容易让视线滑向母语，真正能提升阅读能力的是保留原文语言，只在卡住的那个词或短语处快速看一眼释义，然后立刻回到原文继续读。</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/zh/projects/mettings/">
+        <span class="pager-dir">← 上一个作品</span>
+        <span class="pager-name">Mettings</span>
+      </a>
+      <a class="pager-link next" href="/zh/projects/peekturn-extension/">
+        <span class="pager-dir">下一个作品 →</span>
+        <span class="pager-name">Peekturn for YouTube</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/zh/">返回首页</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>

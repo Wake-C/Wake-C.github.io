@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peekturn for YouTube: Open-Source Subtitle Dictionary (BYOK)</title>
+  <meta name="description" content="Open-source Chrome extension for learning English on YouTube. Merges broken captions into full sentences with contextual word lookups, audio, and BYOK.">
+  
+  <link rel="canonical" href="https://wake-c.github.io/projects/peekturn-extension/">
+  <link rel="alternate" hreflang="en" href="https://wake-c.github.io/projects/peekturn-extension/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wake-c.github.io/zh/projects/peekturn-extension/">
+  <link rel="alternate" hreflang="x-default" href="https://wake-c.github.io/projects/peekturn-extension/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Wake">
+  <meta property="og:title" content="Peekturn for YouTube: Open-Source Subtitle Dictionary (BYOK)">
+  <meta property="og:description" content="Open-source Chrome extension for learning English on YouTube. Merges broken captions into full sentences with contextual word lookups, audio, and BYOK.">
+  <meta property="og:url" content="https://wake-c.github.io/projects/peekturn-extension/">
+  <meta property="og:image" content="https://wake-c.github.io/assets/screenshots/peekturn-ext-light.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Peekturn for YouTube: Open-Source Subtitle Dictionary (BYOK)">
+  <meta name="twitter:description" content="Open-source Chrome extension for learning English on YouTube. Merges broken captions into full sentences with contextual word lookups, audio, and BYOK.">
+  <meta name="twitter:image" content="https://wake-c.github.io/assets/screenshots/peekturn-ext-light.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Peekturn for YouTube",
+      "operatingSystem": "Chrome, Brave, Edge, Arc, Chromium",
+      "applicationCategory": "BrowserApplication",
+      "softwareVersion": "0.3.3",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://wake-c.github.io/projects/peekturn-extension/",
+      "codeRepository": "https://github.com/Wake-C/peekturn-extension",
+      "downloadUrl": "https://github.com/Wake-C/peekturn-extension/releases/latest",
+      "author": {
+        "@type": "Person",
+        "name": "Wake",
+        "url": "https://wake-c.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does it fix fragmented YouTube auto captions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sentence merging groups consecutive raw cues into complete sentences using timing gaps, punctuation, and length limits without rewriting original words. Partition boundaries cache locally by SHA-256 fingerprint for 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it without a subscription or API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Free Dictionary Mode queries Wiktionary for English and a bundled offline ECDICT dataset (~32k words) for Simplified Chinese with zero setup. Add your own BYOK API key only when you want AI contextual explanations or AI-assisted merging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browsers are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any Chromium Manifest V3 browser including Google Chrome, Brave, Microsoft Edge, and Arc. Zero build step—download, unzip, and load unpacked."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/#tools-overview">Projects</a>
+        
+        <a class="nav-icon-link" href="https://github.com/Wake-C/peekturn-extension" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+          <span class="nav-hide-sm">GitHub</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a class="lang-btn is-active" href="/projects/peekturn-extension/" data-pref-lang="en" hreflang="en">EN</a>
+          <a class="lang-btn" href="/zh/projects/peekturn-extension/" data-pref-lang="zh" hreflang="zh-Hans">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 128H40M112 56l-72 72 72 72"/></svg> Back to home</a>
+      <span>/</span>
+      <span>Peekturn for YouTube</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-hero-top">
+        <img class="app-icon-lg" src="/assets/icons/peekturn-extension.png" width="68" height="68" alt="Peekturn for YouTube icon">
+        <div>
+          <h1 class="product-title">Peekturn for YouTube</h1>
+          <p class="product-tagline">Automatically merge broken YouTube captions into complete sentences—with free offline dictionaries, optional BYOK AI context, and Focus Mode.</p>
+          <div class="product-chips">
+            <span class="chip chip-accent">Chrome Manifest V3</span>
+            <span class="chip chip-version tabular">v0.3.3</span>
+            <span class="chip">Apache-2.0</span>
+            <span class="chip">Zero-build · BYOK</span>
+          </div>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://github.com/Wake-C/peekturn-extension/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 32v128M72 104l56 56 56-56M40 208h176"/></svg> Download ZIP (v0.3.3)</a>
+            <a class="btn btn-secondary" href="https://github.com/Wake-C/peekturn-extension" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="media-toolbar">
+        <div class="segmented" role="tablist" aria-label="Theme preview" data-theme-switch="ext-preview-box">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-theme-val="light"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="44"/><path d="M128 24v24M128 208v24M24 128h24M208 128h24M54 54l17 17M185 185l17 17M54 202l17-17M185 71l17-17"/></svg> Light focus</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-theme-val="dark"><svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M210 152A84 84 0 0 1 104 46a84 84 0 1 0 106 106Z"/></svg> Dark focus</button>
+        </div>
+        <a class="repo-link" href="https://github.com/Wake-C/peekturn-extension/blob/main/docs/media/watch-demo.gif" target="_blank" rel="noopener noreferrer">Watch 12.5s GIF demo <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
+      </div>
+      <div class="shot-grid-asymmetric">
+        <div id="ext-preview-box">
+          <figure class="figure-card" data-theme-panel="light">
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-ext-light.webp" data-cap="Peekturn for YouTube light theme popover & transcript">
+              <img src="/assets/screenshots/peekturn-ext-light.webp" width="1440" height="762" alt="Peekturn for YouTube light word card">
+            </button>
+            <figcaption class="figure-caption">Clicking a word inside an idiom expands to “connecting the dots”, with US/UK phonetics, context strip, relations, and Replay/Resume.</figcaption>
+          </figure>
+          <figure class="figure-card" data-theme-panel="dark" hidden>
+            <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-ext-dark.webp" data-cap="Peekturn for YouTube dark focus theme">
+              <img src="/assets/screenshots/peekturn-ext-dark.webp" width="1440" height="762" loading="lazy" alt="Peekturn for YouTube dark word card">
+            </button>
+            <figcaption class="figure-caption">Dark focus background matches the player matte while hiding YouTube chrome; comments stay optional.</figcaption>
+          </figure>
+        </div>
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom" data-lightbox="/assets/screenshots/peekturn-ext-settings.webp" data-cap="Extension Settings: OpenAI, Gemini, DeepSeek, OpenRouter, or custom endpoint">
+            <img src="/assets/screenshots/peekturn-ext-settings.webp" width="1080" height="1110" loading="lazy" alt="Peekturn for YouTube settings page">
+          </button>
+          <figcaption class="figure-caption">Settings: DeepSeek, OpenAI, Gemini, OpenRouter, or any OpenAI-compatible HTTPS endpoint.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Automatically Merge Fragmented YouTube Captions into Complete Sentences</h2>
+      </div>
+      <div class="narrative-grid">
+        <div class="prose-block">
+          <p>YouTube routinely slices sentences into awkward timed chunks. Peekturn partitions raw cues into readable complete sentences without paraphrasing a single word, powering both the overlay and synced transcript.</p>
+        </div>
+        <div class="prose-block">
+          <p>Videos pause on lookup and resume when you dismiss outside the card. A three-boundary runtime locks storage to <code>TRUSTED_CONTEXTS</code> so YouTube tabs can never read your API key (ADR-0004).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Open-Source BYOK Alternative to Language Reactor &amp; Trancy</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="">Aspect</th><th class="col-self">Peekturn for YouTube</th><th class="">Language Reactor / Trancy</th></tr></thead>
+          <tbody>
+          <tr><th>Open Source</th><td class="col-self">Apache-2.0</td><td class="">Proprietary</td></tr>
+          <tr><th>Pricing</th><td class="col-self">Free OSS + optional BYOK</td><td class="">Recurring subscription</td></tr>
+          <tr><th>Keyless Dict</th><td class="col-self">Wiktionary + offline ECDICT</td><td class="">Account-gated</td></tr>
+          <tr><th>Key Storage</th><td class="col-self">TRUSTED_CONTEXTS isolated</td><td class="">Hosted account</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Peekturn Ecosystem</h2>
+      </div>
+      <div class="cluster-grid">
+        <a class="cluster-card" href="/projects/peekturn/">
+          <img src="/assets/icons/peekturn.png" width="40" height="40" alt="Peekturn (Android) icon">
+          <div>
+            <strong>Peekturn (Android)</strong>
+            <span>Android EPUB &amp; YouTube reader</span>
+          </div>
+        </a>
+        <a class="cluster-card is-current" href="/projects/peekturn-extension/">
+          <img src="/assets/icons/peekturn-extension.png" width="40" height="40" alt="Peekturn for YouTube icon">
+          <div>
+            <strong>Peekturn for YouTube</strong>
+            <span>YouTube subtitle dictionary (BYOK)</span>
+          </div>
+        </a>
+        <a class="cluster-card" href="/projects/peekturn-desktop/">
+          <img src="/assets/icons/peekturn-desktop.png" width="40" height="40" alt="Peekturn Desktop icon">
+          <div>
+            <strong>Peekturn Desktop</strong>
+            <span>macOS screen OCR dictionary</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does it fix fragmented YouTube auto captions?</summary>
+          <div class="faq-answer">Sentence merging groups consecutive raw cues into complete sentences using timing gaps, punctuation, and length limits without rewriting original words. Partition boundaries cache locally by SHA-256 fingerprint for 30 days.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use it without a subscription or API key?</summary>
+          <div class="faq-answer">Yes. Free Dictionary Mode queries Wiktionary for English and a bundled offline ECDICT dataset (~32k words) for Simplified Chinese with zero setup. Add your own BYOK API key only when you want AI contextual explanations or AI-assisted merging.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Which browsers are supported?</summary>
+          <div class="faq-answer">Any Chromium Manifest V3 browser including Google Chrome, Brave, Microsoft Edge, and Arc. Zero build step—download, unzip, and load unpacked.</div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="pager-link" href="/projects/peekturn/">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Peekturn (Android)</span>
+      </a>
+      <a class="pager-link next" href="/projects/peekturn-desktop/">
+        <span class="pager-dir">Next →</span>
+        <span class="pager-name">Peekturn Desktop</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js"></script>
+</body>
+</html>
