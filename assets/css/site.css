@@ -475,6 +475,7 @@ button {
 .section {
   padding-block: clamp(48px, 6.5vw, 84px);
   border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
 }
 
 .section-head {
@@ -916,6 +917,53 @@ button {
   gap: 12px 24px;
   font-size: 0.9rem;
   color: var(--ink-3);
+}
+
+/* ---------- About Section ---------- */
+.about-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 32px);
+  max-width: 780px;
+}
+
+.about-avatar {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  object-fit: cover;
+  margin-top: 2px;
+}
+
+.about-prose {
+  max-width: 660px;
+}
+
+.about-prose p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1.03125rem;
+  line-height: 1.78;
+}
+
+.about-prose p + p {
+  margin-top: 14px;
+}
+
+.about-prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.22em;
+  transition: color 180ms var(--ease), text-decoration-color 180ms var(--ease);
+}
+
+.about-prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* ---------- Inner Product Page ---------- */
@@ -1974,6 +2022,17 @@ dialog.lightbox::backdrop {
   .product-hero-top {
     flex-direction: column;
     gap: 14px;
+  }
+
+  .about-layout {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
   }
 }
 
