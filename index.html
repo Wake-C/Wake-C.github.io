@@ -103,7 +103,6 @@
       <a class="brand" href="/" aria-label="Wake">Wake<span class="brand-dot" aria-hidden="true"></span></a>
       <nav class="site-nav" aria-label="Primary">
         <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link nav-hide-sm" href="#notes">Notes</a>
         <a class="nav-icon-link" href="https://github.com/Wake-C" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
           <span class="nav-hide-sm">GitHub</span>
@@ -121,7 +120,6 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="hero-title">I'm Wake,<br>an <span class="accent-word">indie hacker</span>.</h1>
-          <p class="hero-motto">Curiosity<span class="motto-sep" aria-hidden="true"></span>Learning<span class="motto-sep" aria-hidden="true"></span>Share</p>
           <p class="hero-lead">Small, local-first apps for Android, Chrome, and macOS. Each one starts from a daily annoyance I want to fix for myself, then goes on GitHub once it feels steady.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore 6 apps <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 40v176M56 144l72 72 72-72"/></svg></a>
@@ -332,34 +330,8 @@
       </div>
     </section>
 
-    <section class="section" id="notes">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">How These Are Built</h2>
-        </div>
-        <div class="ethos-grid">
-          <div class="ethos-item">
-            <h3>Curiosity</h3>
-            <p>Each app grew out of a small friction I ran into myself: losing my place in an English book, reading wide tables inside a narrow chat column, or cycling past the right app in Cmd+Tab.</p>
-          </div>
-          <div class="ethos-item">
-            <h3>Learning</h3>
-            <p>I treat each repo as a hands-on study: Readium on Android, Apple Vision OCR, MV3 isolation boundaries, Go with native macOS shells, and short architecture notes.</p>
-          </div>
-          <div class="ethos-item">
-            <h3>Share</h3>
-            <p>Data stays on your device with no accounts or telemetry. Code and builds sit openly on GitHub, and when an app supports AI, you plug in your own key.</p>
-          </div>
-        </div>
-        <div class="ethos-foot">
-          <span>All three macOS apps (Peekturn Desktop, Puck, Mettings) share a lightweight Go + mygo + native Darwin stack.</span>
-          <a class="repo-link" href="https://github.com/Wake-C" target="_blank" rel="noopener noreferrer">Wake-C on GitHub <svg class="icon-svg-sm" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap">
     <section class="section" id="faq">
+      <div class="wrap">
       <div class="section-head">
         <h2 class="section-title">FAQ</h2>
       </div>
@@ -377,30 +349,21 @@
           <div class="faq-answer">macOS on Apple Silicon (Peekturn Desktop, Puck, Mettings), Android 8.0+ (Peekturn), and Chromium browsers including Chrome, Brave, Edge, and Arc (Peekturn for YouTube, Side AI).</div>
         </details>
       </div>
+      </div>
     </section>
-    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <strong>Wake<span class="brand-dot" aria-hidden="true"></span></strong>
-          <p>Indie hacker · Curiosity, Learning, Share.<br>Built in Shenzhen.</p>
-        </div>
-        <div class="footer-links">
-          <a href="/projects/peekturn/">Peekturn</a>
-          <a href="/projects/peekturn-extension/">YouTube Ext</a>
-          <a href="/projects/peekturn-desktop/">Desktop</a>
-          <a href="/projects/side-ai/">Side AI</a>
-          <a href="/projects/puck/">Puck</a>
-          <a href="/projects/mettings/">Mettings</a>
-          <a href="https://github.com/Wake-C" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
-        <span>Static HTML · No trackers · Licenses per repo</span>
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>© 2026 Wake (Wake-C) · wake-c.github.io</span>
+      <div class="footer-links">
+        <a href="/projects/peekturn/">Peekturn</a>
+        <a href="/projects/peekturn-extension/">YouTube Ext</a>
+        <a href="/projects/peekturn-desktop/">Desktop</a>
+        <a href="/projects/side-ai/">Side AI</a>
+        <a href="/projects/puck/">Puck</a>
+        <a href="/projects/mettings/">Mettings</a>
+        <a href="https://github.com/Wake-C" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </footer>
